@@ -1059,10 +1059,16 @@ def charts_page():
         block_count = store_access.store().count_blocks()
     except Exception:
         block_count = 0
+    try:
+        import usage_view as _uv
+        ev_meter = _uv._configured_ev_meter_id(load_config()) is not None
+    except Exception:
+        ev_meter = False
     return render_template(
         "charts.html",
         block_count=block_count,
         active="charts",
+        ev_meter=ev_meter,
     )
 
 
@@ -2388,8 +2394,8 @@ def historical_probe_page():
 
 from usage_view import (  # noqa: E402 — moved there (C step 1); the routes and tests use these names
     _aggregate_block_rows, _bucket_to_row_values, _configured_ev_meter_id,
-    _dispatch_derived_ev_kwh, _dispatch_ev_split_by_bucket, _hybrid_ev_by_block,
-    _apply_ev_split_to_summary_rows, _apply_hybrid_ev_to_summary_rows)
+    _dispatch_derived_ev_kwh, _dispatch_ev_split_by_bucket,
+    _apply_ev_split_to_summary_rows)
 
 
 @app.route("/billing-history")
@@ -2518,7 +2524,11 @@ def _blocks_data_version(store) -> str:
         # (The EV/Home split is the segments since step 5c; _sf below fingerprints them.)
         "ROUND(COALESCE(SUM(imp_cost_exc), 0), 4) AS xx, "
         "ROUND(COALESCE(SUM(imp_kwh_grid), 0), 4) AS xg, "
-        "ROUND(COALESCE(SUM(standing_charge), 0), 4) AS xs "
+        "ROUND(COALESCE(SUM(standing_charge), 0), 4) AS xs, "
+        # Octopus's view of the devices (the car's share stored design): the settle sweep fills it
+        # without moving anything else
+        "ROUND(COALESCE(SUM(imp_kwh_grid_oct), 0), 4) AS xo, "
+        "ROUND(COALESCE(SUM(imp_cost_oct), 0), 4) AS xp "
         "FROM blocks").fetchone()
     # The settlement state and the cached bills (18 Oct 2026, the Pi): a bill that agrees with
     # EMT's estimate moves the cost by under a penny but turns the half-hour settled; nothing
@@ -2570,7 +2580,7 @@ def _blocks_data_version(store) -> str:
         _sf = "0"
     return (f"{row['c']}:{row['m'] or ''}:"
             f"{row['ik']}:{row['ic']}:{row['ek']}:{row['ec']}:{row['cg']}:"
-            f"{row['xx']}:{row['xg']}:{row['xs']}:"
+            f"{row['xx']}:{row['xg']}:{row['xs']}:{row['xo']}:{row['xp']}:"
             f"{_cfgf}:{_epoch}:{_sf}:{_bf}")
 
 
@@ -7090,6 +7100,10 @@ def api_energy():
             return jsonify({"error": "resolution must be period|day|block"}), 400
 
         kind = (request.args.get("kind") or "billing").lower()
+        # The car's share on the charts (car_first, 28 Nov 2026): Octopus's split unless the
+        # page asks for the charger's meter. The day charts, the stats rows and the brackets.
+        import car_first as _car_first
+        car = _car_first.mode(request.args.get("car"))
         # `include` defaults to `usage` for a period request (that IS the answer)
         # and to NOTHING for day/block, where the rows are the answer and an
         # aggregate is an extra scan the caller did not ask for.
@@ -7148,10 +7162,10 @@ def api_energy():
             import usage_view
             return jsonify({"resolution": resolution, "timezone": tz_name, "period": meta,
                             "range": {"start_utc": utc_start, "end_utc": utc_end},
-                            "stats": (usage_view.day_stats(store, cfg, tz_name, utc_start, utc_end)
+                            "stats": (usage_view.day_stats(store, cfg, tz_name, utc_start, utc_end, car)
                                       if resolution == "day"
                                       else usage_view.slot_stats(store, cfg, tz_name,
-                                                                 utc_start, utc_end))})
+                                                                 utc_start, utc_end, car))})
         if fields == "brackets":
             # The rate brackets (BL-93, rate brackets design): grid import by the 2.5p bracket of
             # the rate it was charged, per local day (`day`) or half-hour (`block`), for the whole
@@ -7160,9 +7174,9 @@ def api_energy():
             import usage_view
             return jsonify({"resolution": resolution, "timezone": tz_name, "period": meta,
                             "range": {"start_utc": utc_start, "end_utc": utc_end},
-                            "brackets": (usage_view.day_brackets(store, tz_name, utc_start, utc_end)
+                            "brackets": (usage_view.day_brackets(store, tz_name, utc_start, utc_end, car)
                                          if resolution == "day"
-                                         else usage_view.slot_brackets(store, utc_start, utc_end))})
+                                         else usage_view.slot_brackets(store, utc_start, utc_end, car))})
         if fields == "days":
             # Which days moved, and nothing else — for a client that keeps rows by day and
             # re-fetches only those (C, 2 Oct 2026). With `since=YYYY-MM-DD` (a local day):
@@ -7236,9 +7250,9 @@ def api_energy():
             # The Usage Stats / Spiral rows (usage_view): one per local day at `day`,
             # one per half-hour slot at `block`, with the meters to draw them with.
             import usage_view
-            out["stats"] = (usage_view.day_stats(store, cfg, tz_name, utc_start, utc_end)
+            out["stats"] = (usage_view.day_stats(store, cfg, tz_name, utc_start, utc_end, car)
                             if resolution == "day"
-                            else usage_view.slot_stats(store, cfg, tz_name, utc_start, utc_end))
+                            else usage_view.slot_stats(store, cfg, tz_name, utc_start, utc_end, car))
         if "billing" in include:
             # The Billing tab's data (billing_view): at `period` the bill summary the
             # card is formatted from; at `day` each day's chart series and side panel.
@@ -7246,7 +7260,7 @@ def api_energy():
             import billing_view
             out["billing"] = (billing_view.period_billing(store, cfg, tz_name, utc_start, utc_end, meta)
                               if resolution == "period"
-                              else billing_view.day_billing(store, cfg, tz_name, utc_start, utc_end))
+                              else billing_view.day_billing(store, cfg, tz_name, utc_start, utc_end, car))
         return jsonify(out)
     except Exception as e:
         logger.exception("api_energy failed")
@@ -7850,11 +7864,15 @@ def _aggregate_usage(store, cfg, utc_start: str, utc_end: str,
         if (md.get("meta") or {}).get("sub_meter")
     }
 
-    # Fetch all columns needed for usage insights in one query
+    # Fetch all columns needed for usage insights in one query. A device in Octopus's view where
+    # settle() wrote one (the car's share stored design §3.3; Insights has no switch, so it is the
+    # switch on) — a main has none.
+    import usage_view as _uv
+    _gk, _gr, _gc = _uv._dev_cols(None)
     rows = store._conn.execute(
         """SELECT b.meter_id, b.block_start,
-                  b.imp_kwh, b.imp_kwh_grid,
-                  b.imp_rate, b.imp_cost,
+                  b.imp_kwh, """ + _gk + """ AS imp_kwh_grid,
+                  """ + _gr + """ AS imp_rate, """ + _gc + """ AS imp_cost,
                   b.exp_kwh, b.exp_rate, b.exp_cost,
                   b.standing_charge,
                   COALESCE(m.is_sub_meter, 0) as is_sub_meter,
@@ -8058,17 +8076,21 @@ def _aggregate_usage(store, cfg, utc_start: str, utc_end: str,
         for _bs, _segs in _segs_by_block.items():
             _devs = []
             _phys_ev_grid = 0.0                    # H3: this block's recorded physical EV draw
+            _has_phys = False
             for (_m, _mt, _gk) in _dev_by_block.get(_bs, []):
                 if _is_ev_dev(_m, _mt):
                     _phys_ev_ids.add(_m)          # folded into the one hybrid EV row below
                     _phys_ev_grid += float(_gk or 0.0)
+                    _has_phys = True
                     continue
                 _devs.append({"meter_id": _m, "attribution": "house", "grid_kwh": _gk})
             _evk = _ev_seg_k_by_block.get(_bs, 0.0)
-            if _evk > 1e-9:                        # SYNTHETIC (dispatch) is authority for this block
+            if _has_phys:                         # the EV meter's row: in Octopus's view where
+                if _phys_ev_grid > 1e-9:          # settle() wrote one, else the charger's (the
+                    _devs.append({"meter_id": _EV_SYN_ID, "attribution": "ev",   # car's share
+                                  "grid_kwh": _phys_ev_grid})                     # stored, §3.3)
+            elif _evk > 1e-9:                     # no EV meter row: the main's EV split
                 _devs.append({"meter_id": _EV_SYN_ID, "attribution": "ev", "grid_kwh": _evk})
-            elif _phys_ev_grid > 1e-9:            # H3 hybrid: pre-seam / no dispatch → RECORDED physical EV
-                _devs.append({"meter_id": _EV_SYN_ID, "attribution": "ev", "grid_kwh": _phys_ev_grid})
             _res = _ps.price_devices_hybrid(_segs, _devs)
             for _m, _v in _res["devices"].items():
                 if _m == _EV_SYN_ID:

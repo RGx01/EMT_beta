@@ -7911,8 +7911,9 @@ async def run_iog_split_carve(max_blocks: int = 2000, starts=None) -> dict:
 
 _SETTLE_HISTORY_MARKER = "settle_history_state"    # store_meta key (engine step 4d)
 # raise to settle every half-hour again (settle()'s rules changed) — 2: the device grid split
-# proportional after the EV (BL-76, 29 Oct 2026)
-_SETTLE_HISTORY_VERSION = 2
+# proportional after the EV (BL-76, 29 Oct 2026); 3: Octopus's view of the devices, the car at
+# Octopus's figure (the car's share stored design §3.4, 28 Nov 2026)
+_SETTLE_HISTORY_VERSION = 3
 _SETTLE_HISTORY_DAY = timedelta(days=1)
 _SETTLE_HISTORY_PACE_S = 0.02
 _SETTLE_HISTORY_PASS_PACE = 1.0
@@ -8014,6 +8015,12 @@ def settle_history_in_progress() -> bool:
         return False
     if _settle_history_running:
         return True
+    # Not scheduled without Octopus's API (`_maybe_settle_history`): a restore whose account stamp
+    # differs from the credentials leaves the API off, and the schedule loaded before it in memory —
+    # the banner read "(31 days of history left)" for good, and the daily share copy waited on a
+    # sweep that could not run (the soak, 28 Nov 2026). Once the API is on, it is scheduled.
+    if not kraken_available():
+        return False
     _isched = _kraken_rate_schedules.get("import")
     if _isched is None or _isched.is_empty():
         return False
@@ -12197,6 +12204,7 @@ def settle_facts(m: dict, subs: list, store, vat_cal=None, *, kwh=None):
         f.predicted = _sb
     if bd and bd.get("ev_kwh") is not None and split_at(bs):
         f.ev_kwh = min(max(float(bd["ev_kwh"]), 0.0), kwh)
+        f.split = True                    # Octopus has split it: settle() writes Octopus's view too
     else:
         f.ev_kwh = dispatch_ev_kwh(bs, kwh, store)
     f.capped = bool(capped_at(bs) and _capped_schedules())
@@ -12256,6 +12264,21 @@ def _settle_parts(m: dict, subs: list, segs: list, f, s):
                            % (d.meter_id, float(x.get("imp_kwh") or 0.0), g, c, d.kwh_grid, d.cost))
     if dev_txt:
         parts.append("devices")
+    # Octopus's view of the devices (the car's share stored design §3.4): written where settle() has
+    # one and the store does not (or holds another), cleared where the store has one settle() does not
+    # — so the sweep fills history, and a half-hour no longer split loses it
+    want_oct = {d.meter_id: d for d in (s.devices_oct or [])}
+    for mid, x in stored_dev.items():
+        have_k, have_c = x.get("imp_kwh_grid_oct"), x.get("imp_cost_oct")
+        d = want_oct.get(mid)
+        if d is None:
+            if have_k is not None or have_c is not None:
+                parts.append("octopus view")
+                break
+        elif (have_k is None or have_c is None or abs(float(have_k) - d.kwh_grid) > _SETTLE_KWH_EPS
+              or abs(float(have_c) - d.cost) > _BAND_PARITY_GBP):
+            parts.append("octopus view")
+            break
     return parts, dev_txt, st_ev
 
 
@@ -12296,7 +12319,8 @@ def _settle_write(store, m: dict, subs: list, segs: list, cal) -> dict:
         return {"status": s.status, "parts": [], "written": False}
     w = store.apply_measured_to_main if s.status == "settled" else store.write_predicted
     w(bs, rate=s.imp_rate, cost=s.imp_cost, cost_exc=s.imp_cost_exc,
-      segments=_settled_segments(s), devices=_settled_devices(f, s))
+      segments=_settled_segments(s), devices=_settled_devices(f, s),
+      devices_oct=_settled_devices_oct(f, s))
     return {"status": s.status, "parts": parts, "written": True}
 
 
@@ -13201,7 +13225,7 @@ def apply_measured_to_block(bs: str, *, cost_incl: float, cost_excl=None,
         store.apply_measured_to_main(
             bs, rate=st.imp_rate, cost=st.imp_cost, cost_exc=st.imp_cost_exc,
             segments=_settled_segments(st), devices=_settled_devices(f, st),
-            replace_correction=replace_correction)
+            replace_correction=replace_correction, devices_oct=_settled_devices_oct(f, st))
     except Exception as e:
         logger.warning("apply_measured: write failed for %s, left for the next pass: %s", bs, e)
         return _refuse("the write failed")
@@ -13247,6 +13271,13 @@ def _settled_devices(f, st) -> list:
     as the legs' (design §4 (c))."""
     return [(d.meter_id, d.kwh_grid, d.rate, d.cost, round(d.cost / (1.0 + (f.vat or 0.0)), 6))
             for d in st.devices]
+
+
+def _settled_devices_oct(f, st) -> dict:
+    """settle()'s Octopus view of the devices (the car's share stored design §3) as {meter_id: (grid
+    kWh, £, ex-VAT £)}, ex-VAT as `_settled_devices`; empty where Octopus has not split the half-hour."""
+    return {d.meter_id: (d.kwh_grid, d.cost, round(d.cost / (1.0 + (f.vat or 0.0)), 6))
+            for d in (st.devices_oct or [])}
 
 
 def _stored_band(store, bs: str) -> "str | None":

@@ -7,6 +7,21 @@ internal name for everything before the first public release and never appears i
 
 ## [2026.11.0b36] — 2026-11-26
 
+- **The car on the charts: Octopus's split or your charger's meter.** With an EV charger set up, Billing's
+  day charts and Usage Stats now have an **EV Split** switch, which redraws the page in place. On (the default), a half-hour Octopus has
+  split shows the car as Octopus split it, as the bill card and EMT-Lite do; until Octopus splits it (today,
+  and usually yesterday) it shows your charger's reading. Where your battery charged from the grid while the
+  car did, Octopus's car and the battery's meter can claim a few hundredths of a kWh more than the
+  half-hour's import, and the battery is now the one cut to fit: the charts cut the car, which left it
+  neither Octopus's figure nor your charger's. Off shows the car as your charger read it, the battery as its
+  meter read it, and the house the rest. The Overview and Insights show the car as the switch on does, and the
+  Overview's rows now add up to its Total Import (its battery kept its whole figure beside Octopus's car). The
+  bill card always shows Octopus's split, and the import and its cost are the same either way. EMT now stores
+  both views as it settles each half-hour, so every page shows the same figures; after the update it works
+  them out over your history once, in the background. The help's EMT-Lite link now goes to its site.
+- **Billing's day charts: the cost on the hover.** Hovering a half-hour gave each bar's kWh only. Each now
+  has its cost in brackets after it, and the hover's last line is the half-hour's total import and its cost.
+  A half-hour not priced yet shows no cost.
 - **The bill card matches an Agile statement.** Octopus prices each Agile half-hour at its rate × its kWh
   rounded to 0.01 kWh, so a half-hour of a few watt-hours — a home running from its battery has hundreds a
   month — costs nothing on the statement. The bill card, and the Overview's This Bill, now round the same way
