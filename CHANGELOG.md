@@ -5,7 +5,7 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
-## [2026.11.0b36] — 2026-11-26
+## [2026.11.0b37] — 2026-11-28
 
 - **The car on the charts: Octopus's split or your charger's meter.** With an EV charger set up, Billing's
   day charts and Usage Stats now have an **EV Split** switch, which redraws the page in place. On (the default), a half-hour Octopus has
@@ -22,6 +22,9 @@ internal name for everything before the first public release and never appears i
 - **Billing's day charts: the cost on the hover.** Hovering a half-hour gave each bar's kWh only. Each now
   has its cost in brackets after it, and the hover's last line is the half-hour's total import and its cost.
   A half-hour not priced yet shows no cost.
+
+## [2026.11.0b36] — 2026-11-26
+
 - **The bill card matches an Agile statement.** Octopus prices each Agile half-hour at its rate × its kWh
   rounded to 0.01 kWh, so a half-hour of a few watt-hours — a home running from its battery has hundreds a
   month — costs nothing on the statement. The bill card, and the Overview's This Bill, now round the same way
