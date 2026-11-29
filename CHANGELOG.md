@@ -5,7 +5,7 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
-## [2026.11.0b39] — 2026-11-29
+## [2026.11.0b40] — 2026-11-29
 
 - **An Ohme boost no longer uses the 6 hours.** With the official Ohme integration, EMT already priced a
   half-hour at peak when the charger's Charge mode read Max charge, but kept nothing of it. Later, a boost in
@@ -18,6 +18,9 @@ internal name for everything before the first public release and never appears i
   change what it reports, a charge mode or charger status EMT does not know, Ohme entities with no Charge
   mode EMT recognises, or a charge plan it cannot read, the log now says so once, naming the entity and the
   value, where before EMT carried on quietly.
+
+## [2026.11.0b39] — 2026-11-29
+
 - **A bump's last trickle no longer counts as half an hour of the 6.** The Smart Charging card and the
   Overview's EV card count charging time from each half-hour's energy and the charger's power, and took the
   power from the charges left once a bump was set aside. When a bump ended with a few hundredths of a kWh in
