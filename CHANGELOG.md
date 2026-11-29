@@ -5,6 +5,18 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.11.0b38] — 2026-11-29
+
+- **Solar yield in Usage Stats.** With solar panels, set the Site's new **Solar Yield Sensor** — the kWh
+  total HA's Energy dashboard takes for solar production — and Usage Stats gains a **Solar yield** view
+  beside Devices: what the panels made each half-hour, day, month or year, and with **Export** ticked the
+  grid export below the axis. EMT reads the sensor's history from HA's statistics, so the chart reaches back
+  as far as HA has kept it: the last ten days or so to the half-hour, older days from HA's hourly figures
+  with each hour split in two (the hover and the table say where). The yield is never part of the bill or
+  the devices. The **Solar / PV Power Sensor** moves from the battery to the Site too, so a home with panels
+  and no battery can have its PV dial on Live Power: on the battery's card as before, or a Solar card of its
+  own. A PV sensor set on a battery moves to the Site by itself.
+
 ## [2026.11.0b37] — 2026-11-28
 
 - **The car on the charts: Octopus's split or your charger's meter.** With an EV charger set up, Billing's
@@ -22,6 +34,10 @@ internal name for everything before the first public release and never appears i
 - **Billing's day charts: the cost on the hover.** Hovering a half-hour gave each bar's kWh only. Each now
   has its cost in brackets after it, and the hover's last line is the half-hour's total import and its cost.
   A half-hour not priced yet shows no cost.
+- **The re-pricing banner no longer waits on Octopus that is not connected.** After restoring a backup
+  made under another Octopus account, EMT leaves the connection off until you reconnect, so the history
+  can't be re-priced; the banner still said "Finishing your upgrade" with a count of days that never
+  moved, and the daily backup copy waited on it. Both now wait only while Octopus is connected.
 
 ## [2026.11.0b36] — 2026-11-26
 

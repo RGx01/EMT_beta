@@ -2674,8 +2674,9 @@ function buildSocCard(meterId, info) {
   var isBatt  = type === 'battery';
   var isEV    = type === 'ev';
   var isHeatPump = type === 'heat_pump';
+  var isSolar = type === 'solar';          // the Site's PV dial with no battery to sit on (29 Nov 2026)
   var v2x     = info.v2x || false;
-  var icon    = isBatt ? '🔋' : (isEV ? '🚗' : '♨️');
+  var icon    = isBatt ? '🔋' : (isEV ? '🚗' : (isSolar ? '☀️' : '♨️'));
 
 
   // Battery icon + SoC — only for battery type
@@ -2696,9 +2697,9 @@ function buildSocCard(meterId, info) {
       '</div>';
   }
 
-  // Small PV / solar dial — battery only, shown when a PV sensor is configured.
+  // Small PV / solar dial — the Site's PV sensor, on the battery's card or a Solar card of its own.
   var pvGauge = '';
-  if (isBatt && info.pv_entity) {
+  if ((isBatt || isSolar) && info.pv_entity) {
     pvGauge =
       '<div class="dev-gauge" id="pv-gauge-' + meterId + '">' +
         '<div class="dev-gauge-label">☀️ PV</div>' +
@@ -2763,14 +2764,16 @@ function buildSocCard(meterId, info) {
   if (battSection || _invHtml || pvGauge || tempGauge || capSection)
     gaugeSection = '<div class="dev-gauges">' + battSection + _invHtml + pvGauge + tempGauge + capSection + '</div>';
 
-  return '<div class="soc-card expandable-card" id="soc-card-' + meterId + '" data-ov-card="device-' + meterId + '" data-type="' + type + '" data-v2x="' + v2x + '">' +
-    '<button class="expand-btn" title="Expand" onclick="_expandPower(this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">' +
-      '<path d="M3 3h4M3 3v4M13 3h-4M13 3v4M3 13h4M3 13v-4M13 13h-4M13 13v-4"/></svg></button>' +
+  // the Solar card has no day of its own to expand into (29 Nov 2026): no expand button
+  return '<div class="soc-card' + (isSolar ? '' : ' expandable-card') + '" id="soc-card-' + meterId + '" data-ov-card="device-' + meterId + '" data-type="' + type + '" data-v2x="' + v2x + '">' +
+    (isSolar ? '' : '<button class="expand-btn" title="Expand" onclick="_expandPower(this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">' +
+      '<path d="M3 3h4M3 3v4M13 3h-4M13 3v4M3 13h4M3 13v-4M13 13h-4M13 13v-4"/></svg></button>') +
     '<div class="card-title" style="font-size:12px;align-self:flex-start;">' + icon + ' ' + label + '</div>' +
     gaugeSection +
     // the car on IOG-SMB: today's noon-to-noon 6 hours, charged and planned (22 Nov 2026, the user)
     // today against yesterday; a battery with an SoC sensor can switch to its SoC
-    '<div class="td" id="td-' + meterId + '" data-td-kind="device" data-td-soc="' + (isBatt && info.soc_entity ? '1' : '') + '"></div>' +
+    // the Solar card is no meter's: it has no day of its own to show
+    (isSolar ? '' : '<div class="td" id="td-' + meterId + '" data-td-kind="device" data-td-soc="' + (isBatt && info.soc_entity ? '1' : '') + '"></div>') +
   '</div>';
 }
 
