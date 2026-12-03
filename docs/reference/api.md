@@ -90,9 +90,17 @@ and `HA_PUBLIC_URL` says where the browser reaches Home Assistant. The design:
   Octopus has split), else the charger's ([pricing-and-settlement.md](pricing-and-settlement.md#the-cars-share-on-the-charts)).
   The Charts page sends it when its **EV Split** switch is off; the bill card's breakdown is always
   Octopus's split.
-- `fields=stats` (at `day` or `block`): the Usage Stats rows. With a yield sensor on the Site (`has_solar`,
-  29 Nov 2026) each row also has `solar_kwh` and `solar_est_kwh` — the panels' yield and the part of it from HA's
-  hourly statistics — None where none is held ([data-management-and-devices.md](data-management-and-devices.md#solar-yield)).
+- `include=billing` at `day`: a meter whose rate line is switched off for the Billing charts (Bar colours,
+  3 Dec 2026; `/api/chart-styles`' `shown` per row, `meter_channels.rate_hidden`, the EV's `ev_style`) has
+  `rate_hidden: true` on its series, and the page builds that line hidden — in the legend, drawn when
+  clicked there. Absent on every other series. The figures are the same either way; a change moves the
+  config fingerprint, so kept day rows are re-fetched.
+- `fields=stats` (at `day` or `block`): the Usage Stats rows. With solar arrays (`has_solar`, 29 Nov 2026;
+  arrays 2 Dec 2026) the payload lists `solar_arrays` and each row also has `solar_kwh` and `solar_est_kwh` — the
+  Site's yield and the part of it from HA's hourly statistics — and `solar`, each inverter's and string's yield
+  by its id, and `u<id>`: an inverter's own figure in the half-hours none of its strings holds (Usage Stats'
+  "rest of" it); None where none is held. `solar_arrays` lists each inverter with a figure and, under it, only the
+  strings with a yield sensor ([data-management-and-devices.md](data-management-and-devices.md#solar-yield)).
 - Capped: 31 days at `block`, 366 at `period` (`_ENERGY_MAX_DAYS`).
 - `/api/periods` lists the periods to choose from (`kind` = billing, month, quarter, year, live).
   With `include=net_cost`, each period's total is each local day's net to the penny, summed — except

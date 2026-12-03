@@ -5,8 +5,72 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
-## [2026.11.0b40] — 2026-11-29
+## [2026.12.2b1] — 2026-12-03
 
+- **Solar inverters and their strings.** Settings → Site → **Solar** now holds your panels as inverters: each
+  with a name, a total yield sensor and a total PV power sensor where it has them, and a **string** for each set
+  of panels on it with sensors of its own. An inverter without a total sensor is its strings added up. Add as
+  many inverters as you have; the Site's yield is theirs added up. Your yield sensor and PV power sensor become
+  an inverter called "Solar", with everything EMT holds for them kept.
+- **Usage Stats stacks the strings** that have a yield sensor inside their inverter in each Solar yield bar;
+  inverters stand side by side. Before the strings' sensors started, the inverter's own total shows as **rest
+  of** it, so a month the strings started part way through still shows it all; where the strings report,
+  nothing is added on top. "Rest of" appears only in a period that has some. An inverter whose strings have no
+  yield sensors shows its total alone. The hover gives each inverter's total beside its strings', and the
+  table has a column for each string, each inverter's total where you have more than one, and **Total**.
+- **History sensors**, as a device has them, for an inverter's total and for each string: older sensors for
+  its history, in the order they started, newest first — or yours, if you move them. Where they overlap, the
+  newest wins, unless it reads 0 where an older one has a figure. Each shows the days it holds, the days used,
+  where the next newer sensor takes over (from its first reading), and "no readings since" where one has
+  stopped while a newer one reports. **Set an end date** on one still reporting after it was replaced. Change a sensor and EMT offers to keep
+  the old one as history. Nothing is fetched from Home Assistant again when you do.
+- **PV on Live Power follows the inverter.** Choose the **battery on each inverter**: its card's PV dial shows
+  that inverter's total, as the one PV dial did. With one inverter and one battery they go together without
+  asking. An inverter with no battery has a Solar card of its own, and one with two or more strings that
+  have PV power sensors has a card with a dial for each string.
+- **Removing is a labelled ✕ Remove button**, as for devices, asked in EMT's own dialog, and a save Settings
+  refuses now says why in the Solar card and keeps your changes, instead of looking saved and coming back on the
+  next visit.
+- **Archive an inverter** you replaced, or the panels of a house you moved from, as you archive a device: from a
+  date, with an optional reason. It stops syncing and leaves Live Power, and its history stays in Usage Stats as
+  its own inverter, named with its date, in the periods it has yield. **↩ Unretire** brings it back. A
+  replacement can reuse the old inverter's sensors: the figures before the date go to the old one, those from it
+  to the new one, never both. When EMT has found a house move after an inverter was set up, the Solar card offers
+  to archive it at that date; it never archives anything by itself.
+
+## [2026.12.1] — 2026-12-02
+
+- **A click on the carbon heatmaps no longer opens the half-hour's pricing.** On gCO₂ and gCO₂/kWh it
+  showed the cost, rate and export, and nothing about carbon. Now, on every Charts heatmap, a click or tap
+  picks the cell: it is outlined, and its details show (on kWh the import and export, on gCO₂ the grid's
+  intensity too). A day's total gives the day's import and export.
+- **On a phone, touch and hold a heatmap cell, then slide** to read each half-hour without scrolling, as
+  in EMT-Lite. The details sit just under the times, and Android phones give a tick of vibration on each new
+  cell.
+- **Estimates are hatched on the kWh heatmap.** With Octopus, a half-hour whose import or export is not
+  final yet is hatched amber while it waits to settle, and red once it needs a look. A click on one, or on a
+  missing half-hour, opens its pricing and the way to Data Management, and a day with any of them offers the
+  day there. Elsewhere a click no longer opens the pricing; a right click still does.
+- **The EV rate line no longer jumps to peak while the car is unplugged** (#277). On an Intelligent
+  Octopus Go day the EV line sits at the off-peak rate outside a dispatch, but a charger's meter that
+  ticks with no car charging (a Zappi's 0.01 kWh step) lifted it to the peak rate for that half-hour, at
+  scattered times. A half-hour now counts as a charge on the line from 0.05 kWh, the floor EMT already
+  uses for "no evidence of a charge". The bars and costs are unchanged.
+- **Rate lines can wait to be asked for on the Billing charts.** In Charts → ⚙︎ → Bar colours, each meter's
+  row — the house, each device, and Export — has a **Show on Billing charts** switch beside its rate line.
+  Switch one off and that meter's rate line starts hidden on the Billing tab's day charts: it is still in
+  each chart's legend, struck through, and clicking its name there draws it. Every switch starts on, so the
+  charts are as they were until you choose. No other chart changes. The choice goes into the eras & colours
+  file, and a file made before it imports without changing yours.
+
+## [2026.12.0] — 2026-12-01
+
+The first release of EMT. It follows the public beta, `2026.11.0b1` to `2026.11.0b33` from this repository and
+`2026.11.0b34` to `2026.11.0b40` from EMT (beta); coming from `2026.11.0b33`, everything below is new to you.
+Betas now come from EMT (beta) only, and this repository takes releases.
+
+- **Backups restore forward.** A backup made by this release, or by any beta since 10 October, restores into
+  this version and every later one.
 - **An Ohme boost no longer uses the 6 hours.** With the official Ohme integration, EMT already priced a
   half-hour at peak when the charger's Charge mode read Max charge, but kept nothing of it. Later, a boost in
   a half-hour Octopus had planned looked like a paused smart charge, and it counted toward the 6 hours. Now
@@ -18,18 +82,12 @@ internal name for everything before the first public release and never appears i
   change what it reports, a charge mode or charger status EMT does not know, Ohme entities with no Charge
   mode EMT recognises, or a charge plan it cannot read, the log now says so once, naming the entity and the
   value, where before EMT carried on quietly.
-
-## [2026.11.0b39] — 2026-11-29
-
 - **A bump's last trickle no longer counts as half an hour of the 6.** The Smart Charging card and the
   Overview's EV card count charging time from each half-hour's energy and the charger's power, and took the
   power from the charges left once a bump was set aside. When a bump ended with a few hundredths of a kWh in
   its last half-hour, that trickle was all that was left, and it counted as a full 30 minutes. The power now
   comes from all the day's charges, bump included, so the trickle counts the seconds it took. The same count
   sets where the 6 hours run out for the car's price.
-
-## [2026.11.0b38] — 2026-11-29
-
 - **Solar yield in Usage Stats.** With solar panels, set the Site's new **Solar Yield Sensor** — the kWh
   total HA's Energy dashboard takes for solar production — and Usage Stats gains a **Solar yield** view
   beside Devices: what the panels made each half-hour, day, month or year, and with **Export** ticked the
@@ -39,9 +97,6 @@ internal name for everything before the first public release and never appears i
   the devices. The **Solar / PV Power Sensor** moves from the battery to the Site too, so a home with panels
   and no battery can have its PV dial on Live Power: on the battery's card as before, or a Solar card of its
   own. A PV sensor set on a battery moves to the Site by itself.
-
-## [2026.11.0b37] — 2026-11-28
-
 - **The car on the charts: Octopus's split or your charger's meter.** With an EV charger set up, Billing's
   day charts and Usage Stats now have an **EV Split** switch, which redraws the page in place. On (the default), a half-hour Octopus has
   split shows the car as Octopus split it, as the bill card and EMT-Lite do; until Octopus splits it (today,
@@ -61,9 +116,6 @@ internal name for everything before the first public release and never appears i
   made under another Octopus account, EMT leaves the connection off until you reconnect, so the history
   can't be re-priced; the banner still said "Finishing your upgrade" with a count of days that never
   moved, and the daily backup copy waited on it. Both now wait only while Octopus is connected.
-
-## [2026.11.0b36] — 2026-11-26
-
 - **The bill card matches an Agile statement.** Octopus prices each Agile half-hour at its rate × its kWh
   rounded to 0.01 kWh, so a half-hour of a few watt-hours — a home running from its battery has hundreds a
   month — costs nothing on the statement. The bill card, and the Overview's This Bill, now round the same way
@@ -72,15 +124,9 @@ internal name for everything before the first public release and never appears i
   explains which to compare with your statement. Intelligent statements charge Octopus's own cost, as before.
   The Billing tab's period list rounds the same way, so each label matches its card, and on Agile This Bill
   has a small **?** saying its lines are the meter's. Today and This Year stay what you used.
-
-## [2026.11.0b35] — 2026-11-25
-
 - **Retry settlement asks for the bill too.** The settlement pill's *Retry settlement* fetched the meter's
   half-hours and stopped there: a day it settled stayed an estimate until the hourly check asked for its
   bill. It now asks for the bill straight after, and the pill says "Asking Octopus…" until both are in.
-
-## [2026.11.0b34] — 2026-11-24
-
 - **Rate brackets: Import & export.** Where you export, the picker offers both at once, first in its list: import above the axis
   and export below, each in its own colours, with a section each in the table. In Cost the bars are money —
   above the axis what you paid, below what you were paid — so a plunge's credit sits below with the export.
