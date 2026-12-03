@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.2b2] — 2026-12-03
+
+- **Archiving an inverter refuses in EMT's words.** A date that doesn't exist, such as 31 February, is
+  answered "that isn't a date"; anything unexpected gives EMT's own error and goes to the log, never the
+  text of a Python error.
+
 ## [2026.12.2b1] — 2026-12-03
 
 - **Solar inverters and their strings.** Settings → Site → **Solar** now holds your panels as inverters: each
