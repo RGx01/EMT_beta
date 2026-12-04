@@ -5,13 +5,21 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
-## [2026.12.2b2] — 2026-12-03
+## [2026.12.3b1] — 2026-12-04
 
-- **Archiving an inverter refuses in EMT's words.** A date that doesn't exist, such as 31 February, is
-  answered "that isn't a date"; anything unexpected gives EMT's own error and goes to the log, never the
-  text of a Python error.
+- **EDF, in a limited way while it is tested.** EDF runs on the same platform as Octopus. Choose **EDF** in
+  the setup and sign in with the email and password you use on EDF's website: EDF changes its API keys
+  without warning and the new one can't be read back, so EMT doesn't use one, and never creates one (a new
+  key would cancel any other app's). The password is kept in a private file, never in EMT's backups or a
+  support file, and never shown again. EDF's IOG goes through the same rules as Octopus's; how EDF bills a
+  daytime dispatch is still to be confirmed. EDF's PDF bills are read as Octopus's, and where one doesn't
+  read, the log says which part of the layout didn't match, with no figures.
+- **A refused login or key says so on every page.** If your supplier refuses EMT's credentials — EDF after
+  a password change, or an Octopus key that was revoked — a banner says so and links to the form to enter
+  them again. A refused EDF login is never tried again until you do, so EMT can't lock your account. Your
+  meter keeps recording meanwhile, and settlement catches up once you're back in.
 
-## [2026.12.2b1] — 2026-12-03
+## [2026.12.2] — 2026-12-03
 
 - **Solar inverters and their strings.** Settings → Site → **Solar** now holds your panels as inverters: each
   with a name, a total yield sensor and a total PV power sensor where it has them, and a **string** for each set
