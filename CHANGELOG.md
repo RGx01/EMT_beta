@@ -5,6 +5,13 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.3b4] — 2026-12-07
+
+- **EDF's bills are asked for.** EMT read every half-hour of an EDF account as another supplier's, so it
+  never asked EDF what a GoElectric half-hour cost, and the heatmap showed each one as not on an agreement.
+  It now reads them as your supplier's: the bills are asked for, back over your GoElectric agreement, and the
+  heatmap shows each half-hour waiting for or settled by its bill.
+
 ## [2026.12.3b3] — 2026-12-07
 
 - **EMT names your supplier.** Where a page means "your supplier" — the settlement pill, the banners, the
@@ -16,10 +23,6 @@ internal name for everything before the first public release and never appears i
   account's Overview now shows them, as **Octopus Agile**, fetched from Octopus without your details. Before,
   the card stayed empty and EMT asked EDF for Octopus's products several times a day.
 - **The Home Mini is looked for on Octopus accounts only.**
-- **EDF's bills are asked for.** EMT read every half-hour of an EDF account as another supplier's, so it
-  never asked EDF what a GoElectric half-hour cost, and the heatmap showed each one as not on an agreement.
-  It now reads them as your supplier's: the bills are asked for, back over your GoElectric agreement, and the
-  heatmap shows each half-hour waiting for or settled by its bill.
 
 ## [2026.12.3b2] — 2026-12-04
 
