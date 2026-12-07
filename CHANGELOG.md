@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.3b5] — 2026-12-07
+
+- **A support file hides your meter's serial number everywhere.** A supplier integration's sensors carry the
+  serial in their names, which EMT copies into the support file's settings. Where EMT's database didn't
+  hold the serial, it was left in full beside a hidden MPAN. It's hidden now, as are the meters EMT's
+  supplier connection knows.
+- **EDF's unpublished export rate no longer warns at every refresh.** EMT reads it from your account and
+  says so once. It warns only if your account gives no export rate either.
+
 ## [2026.12.3b4] — 2026-12-07
 
 - **EDF's bills are asked for.** EMT read every half-hour of an EDF account as another supplier's, so it
@@ -13,13 +22,6 @@ internal name for everything before the first public release and never appears i
   heatmap shows each half-hour waiting for or settled by its bill.
 
 ## [2026.12.3b3] — 2026-12-07
-
-- **A support file hides your meter's serial number everywhere.** A supplier integration's sensors carry the
-  serial in their names, which EMT copies into the support file's settings. Where EMT's database didn't
-  hold the serial, it was left in full beside a hidden MPAN. It's hidden now, as are the meters EMT's
-  supplier connection knows.
-- **EDF's unpublished export rate no longer warns at every refresh.** EMT reads it from your account and
-  says so once. It warns only if your account gives no export rate either.
 
 - **EMT names your supplier.** Where a page means "your supplier" — the settlement pill, the banners, the
   heatmap and its Re-fetch, Data Management, Settings' Disconnect and history offer, the EV Split switch — it
