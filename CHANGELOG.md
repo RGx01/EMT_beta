@@ -5,7 +5,7 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
-## [2026.12.3b2] — 2026-12-04
+## [2026.12.3b3] — 2026-12-07
 
 - **EMT names your supplier.** Where a page means "your supplier" — the settlement pill, the banners, the
   heatmap and its Re-fetch, Data Management, Settings' Disconnect and history offer, the EV Split switch — it
@@ -16,6 +16,8 @@ internal name for everything before the first public release and never appears i
   account's Overview now shows them, as **Octopus Agile**, fetched from Octopus without your details. Before,
   the card stayed empty and EMT asked EDF for Octopus's products several times a day.
 - **The Home Mini is looked for on Octopus accounts only.**
+
+## [2026.12.3b2] — 2026-12-04
 
 - **EDF GoElectric is priced as an Intelligent tariff.** A smart-charge slot outside the overnight hours is
   priced at the off-peak rate when your charger had one, as on Octopus's Intelligent Go, and EMT asks EDF
