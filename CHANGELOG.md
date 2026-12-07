@@ -5,13 +5,16 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
-## [2026.12.3b5] — 2026-12-07
+## [2026.12.3b6] — 2026-12-07
 
 - **A charge's last half-hour keeps the car when Octopus's first answer drops it.** Octopus sometimes
   first puts a dispatched half-hour wholly on the house, and corrects it days later. EMT waits for the
   correction where it knows the car drew — but at the tail of a charge the dispatch's own figure could be
   too small to count, and the first answer was kept. Now any half-hour Octopus records a completed dispatch
   in waits for the car, with or without a charger meter.
+
+## [2026.12.3b5] — 2026-12-07
+
 - **A support file hides your meter's serial number everywhere.** A supplier integration's sensors carry the
   serial in their names, which EMT copies into the support file's settings. Where EMT's database didn't
   hold the serial, it was left in full beside a hidden MPAN. It's hidden now, as are the meters EMT's
