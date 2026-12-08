@@ -5,7 +5,21 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
-## [2026.12.4b2] — 2026-12-08
+## [2026.12.5b1] — 2026-12-08
+
+- **A re-fetch no longer reports a half-hour that's about to settle as a failure.** Where a re-fetch
+  brings both a half-hour's settled reading and its bill, the bill settles it a few seconds later, once
+  the reading is in. The re-fetch said the bill was stored but not re-settled, so it looked as if you
+  had to apply again. It now says they settle in a few seconds, and redraws them once they have.
+- **Solar yield by strings, inverters or the whole Site.** Usage Stats' Solar yield view draws each
+  inverter's strings, and "rest of" it where they don't report. A new choice beside Export draws it by
+  **Inverters** instead — each inverter's total, from its own sensor or else its strings added up — or as
+  the **Site total**, one bar. It's offered where you have strings or more than one inverter, and kept.
+- **A "now" line on the charts over time.** Usage Stats' bars and running totals, the Billing tab's chart
+  for today and the Overview's today-against-yesterday lines mark where now falls: inside the current
+  half-hour, day, month or year bar, as far across it as now is through it. It moves on each half-hour.
+
+## [2026.12.4] — 2026-12-08
 
 - **A restored EDF backup reconnects to EDF.** A backup holds no credentials, so after restoring one
   onto a fresh install Settings asks for them again — but it offered Octopus's API key, even for an EDF
@@ -13,10 +27,6 @@ internal name for everything before the first public release and never appears i
 - **Half-hours your meter missed get their bills at once.** Where your meter read nothing for a
   half-hour and your supplier's settled reading shows use, EMT waited for the next hourly pass to ask
   what it cost, and the heatmap showed it red until then. It's asked in the same pass now.
-
-## [2026.12.4b1] — 2026-12-08
-
-- **The beta, in line with 2026.12.3.** The same code as EMT 2026.12.3, below, as the beta add-on.
 
 ## [2026.12.3] — 2026-12-08
 
