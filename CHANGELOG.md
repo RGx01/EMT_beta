@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.5b2] — 2026-12-08
+
+- **The "now" line sits where now is.** On Span, the last month's bar ends today, so the line read as
+  nearly through it, past the bar; and it was placed across the bar's whole slot, gaps included. It now
+  takes the whole month or year, measured across the bar as drawn.
+
 ## [2026.12.5b1] — 2026-12-08
 
 - **A re-fetch no longer reports a half-hour that's about to settle as a failure.** Where a re-fetch
