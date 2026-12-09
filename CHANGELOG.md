@@ -5,12 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
-## [2026.12.5b4] — 2026-12-09
+## [2026.12.5b5] — 2026-12-09
 
 - **The car's share of carbon in Usage Stats.** With no EV charger set up as a device, Usage Stats splits
   the car out of Direct import by your supplier's figures — but in CO₂ the car showed none and Direct kept
   it all. The car now carries its carbon, at each half-hour's grid intensity, and Direct the rest; the
   totals don't change.
+
+## [2026.12.5b4] — 2026-12-09
+
 - **The table follows your pointer.** Hovering a bar in Usage Stats lights its row in the table below, the
   column of the part of the bar you're over, and the figure where they meet, and the table scrolls smoothly to
   the row. In Rate brackets it lights the bracket's row. It clears when you move off the chart; on a phone a
