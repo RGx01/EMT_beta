@@ -5,11 +5,24 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.7b2] — 2026-12-10
+
+- **Credits match your statements.** A statement lists the credits made since the one before it, and the date
+  on each can fall outside the period, so the bill card, which went by that date, could put a credit in the
+  wrong bill. It now lists the credits on each period's statement, headed with the statement's own dates; those
+  made since your last statement show in the current period as "Not on a statement yet". Corrections a
+  statement lists, such as a reversed charge, are shown but not counted.
+- **No one else's account number.** Octopus titles a referral credit with the other customer's account number.
+  EMT shows it as "Referral reward", as your statement does, and no longer stores the number; one already
+  stored is removed when this version starts.
+- **Your home's eras are always in Span's list on Tariffs.** Refreshing the page while on the Tariffs view left
+  them out until you opened another view.
+
 ## [2026.12.7b1] — 2026-12-10
 
 - **Your Octopus credits on the bill.** Under the Total Bill, the Billing tab's bill card now lists what
   Octopus credited your account in the period, by the day it was paid, with their total and the bill after
-  credits. A Weekend Happy Hour credit says which hour it was for — "Sun 29 Nov, 12:00–13:00 · 12.4 kWh" —
+  credits. A Weekend Happy Hour credit says which hour it was for — "Sun 6 Dec, 11:00–12:00 · 10.0 kWh" —
   and Saving Sessions and Power Ups you took part in are listed with the Octopoints they earned, beside the
   points you hold. EMT asks Octopus once a day; corrections Octopus makes to a bill are left out.
 
