@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.7b3] — 2026-12-10
+
+- **Credits sit in the right bill.** 2026.12.7b2 placed credits by date until your statements arrived, which
+  could take a day, and would then have put them one bill late: Octopus's dates for a statement run a few days
+  into the next bill. A statement now goes with the bill it charges for.
+- **Your statements are asked for straight after the update**, going back to your first credit. Until they're
+  in, the heading says they haven't been read yet.
+
 ## [2026.12.7b2] — 2026-12-10
 
 - **Credits match your statements.** A statement lists the credits made since the one before it, and the date
