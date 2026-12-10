@@ -5,18 +5,36 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
-## [2026.12.6b1] — 2026-12-10
+## [2026.12.7b1] — 2026-12-10
 
-- **Tariffs, a new Usage Stats view.** Every tariff you've had on one timeline — import above export, with
-  a line where each one's prices changed — and under them a bar a month in £ a day: import and the standing
+- **Your Octopus credits on the bill.** Under the Total Bill, the Billing tab's bill card now lists what
+  Octopus credited your account in the period, by the day it was paid, with their total and the bill after
+  credits. A Weekend Happy Hour credit says which hour it was for — "Sun 29 Nov, 12:00–13:00 · 12.4 kWh" —
+  and Saving Sessions and Power Ups you took part in are listed with the Octopoints they earned, beside the
+  points you hold. EMT asks Octopus once a day; corrections Octopus makes to a bill are left out.
+
+- **An export switch reprices the export since it.** EMT checks your agreements once a day, so a new
+  export tariff can be seen hours after it starts. The export in between kept the old tariff's rate —
+  and, as export has no bill from your supplier to settle it, kept it for good. Those half-hours are
+  now priced again at the new tariff's rates when the switch is taken, as import already was, and
+  any still waiting for their settled export are put right when it arrives; a rate you've set from a
+  sensor in Home Assistant is left alone.
+- **Fewer calls to your supplier for prices.** Each refresh asked for a tariff's whole price history —
+  an Agile Outgoing tariff's back to the first day EMT holds, 42 requests every six hours. A refresh
+  now asks only for prices it doesn't hold yet, and the current export tariff only from when it began.
+
+## [2026.12.6] — 2026-12-10
+
+- **Tariffs, a new Usage Stats view.** Every tariff you've had on one timeline — import above export, with a
+  line where each one's prices changed — and under them a bar a month in £ a day: import and the standing
   charge up, export down, the net a dot — or in pence a kWh imported. A month in which a tariff changed is
   split at the change. By Month the years lie over January to December, so June sits over June: the seasons
-  move the figures more than most tariff changes do. Your home's eras can be marked along the dates, and Span
-  cuts the view to an era or a tariff, as on the other charts. The table lists what each tariff, and each stretch between its price changes,
-  cost and paid, with its average price per kWh and its net a day, so tariffs that ran for different lengths
-  compare; hover the chart and it lights and scrolls to the rows. Each row is worked out over its own dates,
-  so the import tariffs and the export tariffs add up to the same total. Click a tariff or a bar to open it
-  in Span.
+  move the figures more than most tariff changes do. Your home's eras can be marked along the dates, and
+  Span cuts the view to an era or a tariff, as on the other charts. The table lists what each tariff, and
+  each stretch between its price changes, cost and paid, with its average price per kWh and its net a day,
+  so tariffs that ran for different lengths compare; hover the chart and it lights and scrolls to the rows.
+  Each row is worked out over its own dates, so the import tariffs and the export tariffs add up to the same
+  total. Click a tariff or a bar to open it in Span.
 - **A tariff switch is taken without asking.** EMT holds back an answer from Octopus that rewrites an
   agreement which ended long ago, and asks you to accept it. A running tariff has no end date, and it
   was read as one that had ended long ago — so switching from a variable tariff, such as Agile or

@@ -439,6 +439,40 @@ CREATE TABLE IF NOT EXISTS solar_yield (
     PRIMARY KEY (sensor, period_start)
 );
 
+-- The account credits design (10 Dec 2026): what the supplier credited to the account, as its answer to
+-- `account.transactions` gave each Credit — written by the daily fetch alone, read by the Bill Summary,
+-- which places each in the bill period holding `posted_date` (local, the supplier's). Pence, with VAT as
+-- posted. `note` is the supplier's staff's free text: a support file drops it. No account number.
+CREATE TABLE IF NOT EXISTS account_credits (
+    id           TEXT    PRIMARY KEY,             -- the supplier's transaction id
+    posted_date  TEXT    NOT NULL,                -- YYYY-MM-DD, as posted (can be before created_at)
+    created_at   TEXT,
+    title        TEXT,
+    reason_code  TEXT,
+    net_p        INTEGER,
+    tax_p        INTEGER,
+    gross_p      INTEGER,
+    note         TEXT,
+    is_reversed  INTEGER NOT NULL DEFAULT 0,
+    fetched_at   TEXT    NOT NULL
+);
+
+-- The events the account joined (the account credits design §4): Octopus's app backend's
+-- `savingSessions.account.joinedEvents` — Saving Sessions (TURN_DOWN), Power Ups (TURN_UP), Weekend Happy
+-- Hours — replaced as Octopus's answer changes them (a session's points once calculated).
+CREATE TABLE IF NOT EXISTS octoplus_events (
+    event_id        INTEGER PRIMARY KEY,
+    event_type      TEXT    NOT NULL,
+    start_at        TEXT    NOT NULL,             -- naive UTC
+    end_at          TEXT,
+    event_status    TEXT,
+    results_status  TEXT,
+    reward_pence    INTEGER,
+    reward_points   INTEGER,
+    energy_kwh      REAL,
+    fetched_at      TEXT    NOT NULL
+);
+
 -- The solar arrays design (2 Dec 2026; inverters, the same day): the Site's panels as inverters and their
 -- strings. A top-level row is an INVERTER: its own yield sensor where it has one (its total), else its
 -- strings added up. A row with `parent_id` is a STRING of that inverter. One level only. The Site's yield is
@@ -3092,6 +3126,78 @@ class BlockStore:
             "SUM(CASE WHEN source = 'hour' THEN 1 ELSE 0 END) "
             "FROM solar_yield WHERE period_start >= ? AND period_start < ? "
             "GROUP BY substr(period_start, 1, 10)", (utc_start, utc_end))}
+
+    # ── the account's credits and Octoplus events (the account credits design, 10 Dec 2026) ──
+
+    def upsert_account_credits(self, rows: list) -> int:
+        """Store the supplier's Credit transactions, each replacing its own row by id. The rows
+        written."""
+        n = 0
+        for r in rows or []:
+            if not r.get("id") or not r.get("posted_date"):
+                continue
+            self._conn.execute(
+                "INSERT OR REPLACE INTO account_credits (id, posted_date, created_at, title, reason_code, "
+                "net_p, tax_p, gross_p, note, is_reversed, fetched_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (str(r["id"]), r["posted_date"], r.get("created_at"), r.get("title"), r.get("reason_code"),
+                 r.get("net_p"), r.get("tax_p"), r.get("gross_p"), r.get("note"),
+                 1 if r.get("is_reversed") else 0, r["fetched_at"]))
+            n += 1
+        if n:
+            self._commit()
+        return n
+
+    def upsert_octoplus_events(self, rows: list) -> int:
+        """Store the events joined, each replacing its own row by event id. The rows written."""
+        n = 0
+        for r in rows or []:
+            if r.get("event_id") is None or not r.get("event_type") or not r.get("start_at"):
+                continue
+            self._conn.execute(
+                "INSERT OR REPLACE INTO octoplus_events (event_id, event_type, start_at, end_at, event_status, "
+                "results_status, reward_pence, reward_points, energy_kwh, fetched_at) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (int(r["event_id"]), r["event_type"], r["start_at"], r.get("end_at"), r.get("event_status"),
+                 r.get("results_status"), r.get("reward_pence"), r.get("reward_points"), r.get("energy_kwh"),
+                 r["fetched_at"]))
+            n += 1
+        if n:
+            self._commit()
+        return n
+
+    def get_account_credits(self) -> list:
+        """Every credit held, oldest first: [{id, posted_date, created_at, title, reason_code, net_p,
+        tax_p, gross_p, note, is_reversed}]."""
+        return [dict(r) for r in self._conn.execute(
+            "SELECT id, posted_date, created_at, title, reason_code, net_p, tax_p, gross_p, note, is_reversed "
+            "FROM account_credits ORDER BY posted_date, created_at, id")]
+
+    def latest_credit_posted(self):
+        """The latest `posted_date` held, or None."""
+        r = self._conn.execute("SELECT MAX(posted_date) FROM account_credits").fetchone()
+        return r[0] if r else None
+
+    def get_octoplus_events(self) -> list:
+        """Every event joined, oldest first: [{event_id, event_type, start_at, end_at, event_status,
+        results_status, reward_pence, reward_points, energy_kwh}]."""
+        return [dict(r) for r in self._conn.execute(
+            "SELECT event_id, event_type, start_at, end_at, event_status, results_status, reward_pence, "
+            "reward_points, energy_kwh FROM octoplus_events ORDER BY start_at, event_id")]
+
+    def credits_token(self) -> str:
+        """What changes when a credit or an event does: the Billing tab's change token takes it, so a
+        credit fetched redraws the Bill Summary."""
+        try:
+            # not fetched_at: the daily fetch rewrites every row, and nothing changed would redraw. One
+            # statement: the change poll runs it every minute per open tab
+            r = self._conn.execute(
+                "SELECT (SELECT COUNT(*) FROM account_credits), (SELECT COALESCE(SUM(gross_p), 0) FROM account_credits), "
+                "(SELECT COALESCE(SUM(is_reversed), 0) FROM account_credits), (SELECT COUNT(*) FROM octoplus_events), "
+                "(SELECT COALESCE(SUM(reward_pence), 0) FROM octoplus_events), "
+                "(SELECT COALESCE(SUM(reward_points), 0) FROM octoplus_events)").fetchone()
+            return "%s:%s:%s:%s:%s:%s" % tuple(r)
+        except Exception:
+            return "0"
 
     def solar_yield_token(self, before_utc: str = None) -> str:
         """One token over the yield (before `before_utc` when given) — the change poll's and
@@ -8855,6 +8961,30 @@ class BlockStore:
             direct[r["day"]] = {"kwh": float(r["direct_kwh"]), "cost": float(r["direct_cost"])}
         return {"meters": meters, "ev": ev, "direct": direct}
 
+    def reprice_export(self, utc_start: str, utc_end: str, rate_at,
+                       meter_id: str = "electricity_main") -> int:
+        """The main meter's export in [utc_start, utc_end) re-priced at `rate_at(block_start)` (£/kWh,
+        or None to leave it): exp_rate, and exp_cost = exp_kwh × it (10 Dec 2026, an export switch's
+        re-settle). Not an imported half-hour (its export is the import's) nor a corrected one, nor
+        one with no export kWh yet; only where the rate moves. A targeted UPDATE, no round trip.
+        The half-hours written."""
+        rows = self._conn.execute(
+            "SELECT id, block_start, exp_kwh, exp_rate FROM blocks "
+            "WHERE meter_id = ? AND block_start >= ? AND block_start < ? AND exp_kwh IS NOT NULL "
+            "  AND COALESCE(source, '') NOT LIKE 'imported%' AND COALESCE(rate_corrected, 0) = 0",
+            (meter_id, utc_start, utc_end)).fetchall()
+        n = 0
+        for r in rows:
+            rate = rate_at(r["block_start"])
+            if rate is None or (r["exp_rate"] is not None and abs(float(r["exp_rate"]) - rate) < 1e-9):
+                continue
+            self._conn.execute("UPDATE blocks SET exp_rate = ?, exp_cost = ? WHERE id = ?",
+                               (rate, round(float(r["exp_kwh"]) * rate, 6), r["id"]))
+            n += 1
+        if n:
+            self._commit()
+        return n
+
     def day_fingerprints(self, utc_start: str, utc_end: str) -> dict:
         """`{local-ish day: token}` over [utc_start, utc_end), one row per day.
 
@@ -8898,6 +9028,9 @@ class BlockStore:
             # it without moving anything else, so a day kept in the browser would not redraw
             "       ROUND(COALESCE(SUM(b.imp_kwh_grid_oct), 0), 4) AS xo, "
             "       ROUND(COALESCE(SUM(b.imp_cost_oct), 0), 4) AS xp, "
+            # The export rate (10 Dec 2026): a switch's re-price of a winter morning's export moves
+            # its cost by under a penny but its rate line on the Billing chart in full
+            "       ROUND(COALESCE(SUM(b.exp_rate), 0), 4) AS xr, "
             # The settlement state (18 Oct 2026, the Pi): a bill applied where it agrees with
             # EMT's estimate moves the cost by under a penny, but turns the half-hour settled —
             # amber to green on the heatmap — and that moved nothing here, so nothing redrew.
@@ -8928,11 +9061,11 @@ class BlockStore:
         solar = self.solar_yield_by_day(utc_start, utc_end)
         # Not the stored remainder (step 5, 8 Oct 2026): no surface reads it, and the main's import
         # and the grid shares it was derived from (ik, xg) are already here.
-        return {r["day"]: "%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s" % (
+        return {r["day"]: "%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s:%s" % (
                     r["n"], r["newest"] or "", r["ik"], r["ic"],
                     r["ek"], r["ec"], r["cg"], r["xx"], r["xg"],
                     r["xs"], seg.get(r["day"], "0"), r["st"], r["rc"], bill.get(r["day"], "0"),
-                    r["xo"], r["xp"], solar.get(r["day"], "0"))
+                    r["xo"], r["xp"], solar.get(r["day"], "0"), r["xr"])
                 for r in rows}
 
     def get_block_bounds(self, meter_id: str = "electricity_main") -> dict:
