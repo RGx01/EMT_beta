@@ -5,6 +5,35 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.8b1] — 2026-12-11
+
+- **An expanded Overview card keeps up.** Opened large, a card kept the readings it had when you opened it:
+  a battery's level and gauges, the meter, the car, the heat pump, Carbon Intensity, the Agile cards'
+  prices and Smart Charging's list. They now update as the card does.
+- **A hidden Overview card stays hidden.** An Overview left open on another phone or computer, from before
+  you hid a card, brought it back the next time a card was hidden or shown there. Each change now touches
+  only its own card, and the Overview checks which cards are hidden when you return to it.
+
+## [2026.12.7] — 2026-12-10
+
+- **Your Octopus credits on the bill.** Under the Total Bill, the Billing tab's bill card now lists the
+  credits on your statement for the period — as the statement lists them — with their total and the bill
+  after credits, and those made since your last statement in the current period. A Weekend Happy Hour credit
+  says which hour it was for — "Sun 6 Dec, 11:00–12:00 · 10.0 kWh" — and Saving Sessions and Power Ups you
+  took part in are listed with the Octopoints they earned, beside the points you hold. Corrections a statement
+  lists are shown but not counted. EMT asks Octopus once a day.
+- **An export switch reprices the export since it.** EMT checks your agreements once a day, so a new
+  export tariff can be seen hours after it starts. The export in between kept the old tariff's rate —
+  and, as export has no bill from your supplier to settle it, kept it for good. Those half-hours are
+  now priced again at the new tariff's rates when the switch is taken, as import already was, and
+  any still waiting for their settled export are put right when it arrives; a rate you've set from a
+  sensor in Home Assistant is left alone.
+- **Fewer calls to your supplier for prices.** Each refresh asked for a tariff's whole price history —
+  an Agile Outgoing tariff's back to the first day EMT holds, 42 requests every six hours. A refresh
+  now asks only for prices it doesn't hold yet, and the current export tariff only from when it began.
+- **Your home's eras are always in Span's list on Tariffs.** Refreshing the page while on the Tariffs view left
+  them out until you opened another view.
+
 ## [2026.12.7b3] — 2026-12-10
 
 - **Credits sit in the right bill.** 2026.12.7b2 placed credits by date until your statements arrived, which
