@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.8b2] — 2026-12-11
+
+- **Compare, a new Usage Stats view.** Pick an era, a tariff, or everything EMT holds, and it's broken into
+  chapters wherever your home or a tariff changed: solar, then solar with a battery, then those with a new
+  export tariff. Each chapter is a line over January to December of what a day averaged, so you can set one
+  June against another — in net cost, import, export, p/kWh, CO₂, solar yield or one device. You choose which
+  changes count, and the table sets each chapter against the one before over the months both had.
+
 ## [2026.12.8b1] — 2026-12-11
 
 - **An expanded Overview card keeps up.** Opened large, a card kept the readings it had when you opened it:
