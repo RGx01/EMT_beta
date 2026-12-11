@@ -5,6 +5,20 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.8b3] — 2026-12-11
+
+- **Compare counts whole months only.** A month a chapter held only part of was averaged in with a whole one,
+  so the months either side of a change were skewed by which days they held. A part month is now left out
+  wherever the chapter has that month whole (give or take three days), and out of "Against the one before". One
+  that's all a chapter has is still a hollow dot.
+- **Compare says what it's showing.** A chapter longer than a year is folded onto one January to December, each
+  dot the average of its years: the line above the chart now says so, and the strip gives each chapter's dates
+  where they fit. The list of changes is now "Split at …", says that each tick starts a new chapter, and
+  no longer runs off the page.
+- **What a tariff's price change was.** Each price change in the Tariffs view's table now lists the prices that
+  moved, before and after with the difference — "peak 25.40p → 27.77p (+2.37p)" — VAT included. Hovering a
+  tariff says the same, as does Compare's list of changes.
+
 ## [2026.12.8b2] — 2026-12-11
 
 - **Compare, a new Usage Stats view.** Pick an era, a tariff, or everything EMT holds, and it's broken into
