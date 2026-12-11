@@ -5,6 +5,23 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.8b4] — 2026-12-11
+
+- **Compare by year.** Switch Compare to **Years** for a line for each calendar year, every month its own figure
+  and nothing averaged: in Net p/kWh, what a kWh really cost you this October against last. A number on a line
+  is where a chapter starts, and the table sets each year against the one before.
+- **Open a chapter in another view.** Click a dot or a row in Compare to see its chapter, or its year, in Devices,
+  Solar yield, Rate brackets, Flow or Tariffs. The chapters you last compared are in Span's list there.
+- **A colour for each chapter**, instead of shades of one blue, and the number at each line's end is easier to read.
+- **Part months are joined by dots.** A hollow dot's line is dotted, so a few days of a month don't read as a trend.
+- **A renewed tariff doesn't start a chapter** when its name hasn't changed. It's still listed under "Split at …" for
+  you to tick; if yours was starting one, those two chapters are now one.
+- **"Against the one before" in p/kWh** is now the months' pounds over their kWh. It averaged the months' prices, so
+  a month with little import counted as much as a heavy one.
+- **A tariff that's ended isn't "running".** With Span on an era that ended as a tariff did, the Tariffs view called
+  that tariff running.
+- **Compare's PDF** gives each row of the table its line's colour. From the dark theme they didn't match.
+
 ## [2026.12.8b3] — 2026-12-11
 
 - **Compare counts whole months only.** A month a chapter held only part of was averaged in with a whole one,
