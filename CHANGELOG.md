@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.8b5] — 2026-12-11
+
+- **Where a difference came from.** Under Compare's "Against the one before", **Where from** splits the change
+  in net cost into parts that add up to it: using more or less from the grid, buying more of it at the cheap rate
+  (a car charged by Octopus in the day counts here), the rates changing, the standing charge, exporting more or
+  less, and the export rate changing. For chapters and years alike.
+- **The Tariffs view's Month is gone.** Compare's **Years** draws the same lines, for any span and measure: for
+  the Month you had, choose Everything held and Net p/kWh. Tariffs is the timeline and its table.
+
 ## [2026.12.8b4] — 2026-12-11
 
 - **Compare by year.** Switch Compare to **Years** for a line for each calendar year, every month its own figure
