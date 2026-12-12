@@ -5,6 +5,11 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.8b7] — 2026-12-12
+
+- **Overview's chart labels are readable in the light theme.** The 48-hour history's axis text was a pale grey
+  (2.5:1 on white); it's the darker grey of Overview's other charts now.
+
 ## [2026.12.8b6] — 2026-12-12
 
 - **Where from says which years it compares.** A chapter is set against the one before over the months both hold
