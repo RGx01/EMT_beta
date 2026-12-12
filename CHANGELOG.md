@@ -5,6 +5,19 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.8b6] — 2026-12-12
+
+- **Where from says which years it compares.** A chapter is set against the one before over the months both hold
+  whole, and those are often a year apart. The heading now names them — "Oct–Nov 2026 against Oct–Nov 2025" — and
+  each rate line gives the prices either side, "15.00p → 12.00p", so a rate that moved inside the earlier chapter
+  no longer looks like a change that never happened.
+- **Where from is a bridge.** From the earlier net to the later, each part a step up (orange, it added) or down
+  (blue, it saved), across the width of the table instead of a narrow table of its own. Hover a line for what it
+  means.
+- **Grey text you can read in the dark theme.** Dates, notes, table cells, chart axes and tooltips were too dim
+  against the background (3.4:1, where small text wants 4.5:1). They're lighter now, about 5.9:1, and still a step
+  below the main text.
+
 ## [2026.12.8b5] — 2026-12-11
 
 - **Where a difference came from.** Under Compare's "Against the one before", **Where from** splits the change
