@@ -5,6 +5,11 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.8b8] — 2026-12-12
+
+- **Where from in the PDF.** A Compare PDF with Where from open had its figures but no bridge: the PDF didn't
+  carry its styles. It does now, at the page's width, and without the Where from buttons.
+
 ## [2026.12.8b7] — 2026-12-12
 
 - **Overview's chart labels are readable in the light theme.** The 48-hour history's axis text was a pale grey
