@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.8b9] — 2026-12-12
+
+- **Tomorrow's Agile prices on Overview sooner.** On Agile (or Agile Outgoing), the card's prices came from
+  your tariff as EMT last read it, every six hours, so tomorrow's, out at about 4pm, could take until late
+  evening to appear. EMT now asks for them from 4:30pm, as it does for Agile in your region. After 4pm the card
+  no longer says tomorrow's come "from about 4pm"; it says they're not in yet.
+- **The rate brackets' scale holds still.** Hovering the Rate brackets scale named the bracket beside it, and
+  the scale grew or shrank to fit the name. It keeps one length now, and import's and export's line up.
+
 ## [2026.12.8b8] — 2026-12-12
 
 - **Where from in the PDF.** A Compare PDF with Where from open had its figures but no bridge: the PDF didn't
