@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.11b3] — 2026-12-14
+
+- **A search on the help.** The box above the help's list of pages finds every part of the help holding all the
+  words you type, from any help page, with a line of each. A result opens its page at that part, with your words
+  marked.
+- **EMT's icon in Safari's tab on Logs and Help.** Safari showed no icon in the tab on those two pages, though
+  every page names the same one, written into the page. Each page now names the icon's file as well, for Safari to
+  load.
+
 ## [2026.12.11b2] — 2026-12-14
 
 - **The Carbon Intensity card says when the forecast is short.** National Grid's forecast normally runs 48 hours
