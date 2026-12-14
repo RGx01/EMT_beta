@@ -38,7 +38,7 @@ class TheManifest(unittest.TestCase):
         # EMT_beta: its own add-on, beside EMT
         self.assertEqual(_key("slug"), "emt_beta")
         self.assertEqual(_key("name"), "EMT (beta) — Energy Meter Tracker")
-        self.assertRegex(_key("version"), r"^\d{4}\.\d{1,2}\.\d+(b\d+)?$")
+        self.assertRegex(_key("version"), r"^\d{4}\.\d{1,2}\.\d+-b\d+$")   # a beta, with the dash (14 Dec 2026)
         self.assertEqual(_key("panel_title"), "EMT beta")
 
     def test_the_port_is_as_v4_has_it(self):

@@ -5,6 +5,32 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.12-b1] — 2026-12-14
+
+- **The beta, in line with 2026.12.11.** The same code as EMT 2026.12.11, below, as the beta add-on. Betas
+  are `-bN` from this one, so Home Assistant offers each as an update.
+
+## [2026.12.11] — 2026-12-14
+
+- **The Carbon Intensity card says when the forecast is short.** National Grid's forecast normally runs 48 hours
+  ahead. When they stop publishing it for a while, what they had runs out a half-hour at a time, and the card showed
+  a few bars and said nothing, as if EMT were at fault. It now says how far the forecast still reaches, when that's
+  under a day, and that National Grid has none for now when it has run out: before, that said the postcode might be
+  wrong. The bars fill again on their own once National Grid publishes.
+- **Help on eras and chapters.** Charts' help has a section of its own on what an era is, how to add one, what the
+  charts do with it, and how Compare cuts your history into chapters from your eras and tariffs, with examples:
+  solar then a battery, a battery replaced, a new export tariff, a heat pump and a tariff together, insulation and
+  a house move.
+- **A search on the help.** The box above the help's list of pages finds every part of the help holding all the
+  words you type, from any help page, with a line of each. A result opens its page at that part, with your words
+  marked.
+- **EMT's icon in Safari's tab on Logs and Help.** Safari showed no icon in the tab on those two pages, though
+  every page names the same one, written into the page. Each page now names the icon's file as well, for Safari to
+  load.
+- **No build.yaml warning in the Supervisor's log.** Home Assistant has deprecated the file that named EMT's base
+  image, and the Supervisor warned about it on each build. The Dockerfile now names it, the same Alpine 3.22 image
+  as before.
+
 ## [2026.12.11b4] — 2026-12-14
 
 - **No build.yaml warning in the Supervisor's log.** Home Assistant has deprecated the file that named EMT's base
@@ -44,18 +70,6 @@ internal name for everything before the first public release and never appears i
   minutes of that day's cap on the charger card. EMT now decides as soon as Octopus reports the charge complete,
   usually within the hour: peak, and left out of the cap. Octopus's bill still has the last word when it arrives.
 
-## [2026.12.10b2] — 2026-12-13
-
-- **A bump is priced at peak straight away.** A charge you bump outside a smart charge was priced off-peak, and
-  counted towards the 6-hour cap, for 6 hours after each half-hour, while EMT waited for a dispatch that can't
-  arrive for a bump. A bump that ran past noon, when a new cap day starts, showed its last few minutes as 30
-  minutes of that day's cap on the charger card. EMT now decides as soon as Octopus reports the charge complete,
-  usually within the hour: peak, and left out of the cap. Octopus's bill still has the last word when it arrives.
-
-## [2026.12.10b1] — 2026-12-13
-
-- **The beta, in line with 2026.12.9.** The same code as EMT 2026.12.9, below, as the beta add-on.
-
 ## [2026.12.9] — 2026-12-13
 
 - **A water heater device.** Settings' **Add device** and the setup wizard offer a **Water Heater**: an immersion
@@ -72,29 +86,6 @@ internal name for everything before the first public release and never appears i
   wizard's questions alone, so saving it lost what the wizard doesn't ask: a power sensor's invert or unit
   setting, the device's chart colour and rate line, an archived date. They're kept now; history sensors always
   were.
-
-## [2026.12.9b3] — 2026-12-12
-
-- **Change Setup keeps your devices' other settings.** Running Change Setup again rebuilt each device from the
-  wizard's questions alone, so saving it lost what the wizard doesn't ask: a power sensor's invert or unit
-  setting, the device's chart colour and rate line, an archived date. They're kept now; history sensors always
-  were.
-- **A temperature sensor when you add a heat pump or water heater.** Settings' **Add device** and the setup
-  wizard now ask for a heat pump's outdoor temperature sensor, or a water heater's tank temperature sensor, beside
-  its power sensor. Before, you could only set it on the device's own tab once it was added.
-
-## [2026.12.9b2] — 2026-12-12
-
-- **A water heater device.** Settings' **Add device** and the setup wizard offer a **Water Heater**: an immersion
-  heater on its own, on a timer, or fed by a solar diverter such as an Eddi. Like a heat pump, it's priced from
-  its share of your grid import: the solar a diverter sends it is normal, and only the part from the grid is
-  counted. With a power sensor it has its own Overview card; give it a tank temperature sensor too, and the
-  card shows the tank's temperature beside its power and on its chart, as a heat pump's shows the outdoor one.
-  Insights gives it a card of its own and a line against the period before. "Water heater" is also a kind of home era, so Compare can start a chapter there.
-
-## [2026.12.9b1] — 2026-12-12
-
-- **The beta, in line with 2026.12.8.** The same code as EMT 2026.12.8, below, as the beta add-on.
 
 ## [2026.12.8] — 2026-12-12
 
@@ -141,95 +132,6 @@ internal name for everything before the first public release and never appears i
   you hid a card, brought it back the next time a card was hidden or shown there. Each change now touches
   only its own card, and the Overview checks which cards are hidden when you return to it.
 
-## [2026.12.8b9] — 2026-12-12
-
-- **Tomorrow's Agile prices on Overview sooner.** On Agile (or Agile Outgoing), the card's prices came from
-  your tariff as EMT last read it, every six hours, so tomorrow's, out at about 4pm, could take until late
-  evening to appear. EMT now asks for them from 4:30pm, as it does for Agile in your region. After 4pm the card
-  no longer says tomorrow's come "from about 4pm"; it says they're not in yet.
-- **The rate brackets' scale holds still.** Hovering the Rate brackets scale named the bracket beside it, and
-  the scale grew or shrank to fit the name. It keeps one length now, and import's and export's line up.
-
-## [2026.12.8b8] — 2026-12-12
-
-- **Where from in the PDF.** A Compare PDF with Where from open had its figures but no bridge: the PDF didn't
-  carry its styles. It does now, at the page's width, and without the Where from buttons.
-
-## [2026.12.8b7] — 2026-12-12
-
-- **Overview's chart labels are readable in the light theme.** The 48-hour history's axis text was a pale grey
-  (2.5:1 on white); it's the darker grey of Overview's other charts now.
-
-## [2026.12.8b6] — 2026-12-12
-
-- **Where from says which years it compares.** A chapter is set against the one before over the months both hold
-  whole, and those are often a year apart. The heading now names them — "Oct–Nov 2026 against Oct–Nov 2025" — and
-  each rate line gives the prices either side, "15.00p → 12.00p", so a rate that moved inside the earlier chapter
-  no longer looks like a change that never happened.
-- **Where from is a bridge.** From the earlier net to the later, each part a step up (orange, it added) or down
-  (blue, it saved), across the width of the table instead of a narrow table of its own. Hover a line for what it
-  means.
-- **Grey text you can read in the dark theme.** Dates, notes, table cells, chart axes and tooltips were too dim
-  against the background (3.4:1, where small text wants 4.5:1). They're lighter now, about 5.9:1, and still a step
-  below the main text.
-
-## [2026.12.8b5] — 2026-12-11
-
-- **Where a difference came from.** Under Compare's "Against the one before", **Where from** splits the change
-  in net cost into parts that add up to it: using more or less from the grid, buying more of it at the cheap rate
-  (a car charged by Octopus in the day counts here), the rates changing, the standing charge, exporting more or
-  less, and the export rate changing. For chapters and years alike.
-- **The Tariffs view's Month is gone.** Compare's **Years** draws the same lines, for any span and measure: for
-  the Month you had, choose Everything held and Net p/kWh. Tariffs is the timeline and its table.
-
-## [2026.12.8b4] — 2026-12-11
-
-- **Compare by year.** Switch Compare to **Years** for a line for each calendar year, every month its own figure
-  and nothing averaged: in Net p/kWh, what a kWh really cost you this October against last. A number on a line
-  is where a chapter starts, and the table sets each year against the one before.
-- **Open a chapter in another view.** Click a dot or a row in Compare to see its chapter, or its year, in Devices,
-  Solar yield, Rate brackets, Flow or Tariffs. The chapters you last compared are in Span's list there.
-- **A colour for each chapter**, instead of shades of one blue, and the number at each line's end is easier to read.
-- **Part months are joined by dots.** A hollow dot's line is dotted, so a few days of a month don't read as a trend.
-- **A renewed tariff doesn't start a chapter** when its name hasn't changed. It's still listed under "Split at …" for
-  you to tick; if yours was starting one, those two chapters are now one.
-- **"Against the one before" in p/kWh** is now the months' pounds over their kWh. It averaged the months' prices, so
-  a month with little import counted as much as a heavy one.
-- **A tariff that's ended isn't "running".** With Span on an era that ended as a tariff did, the Tariffs view called
-  that tariff running.
-- **Compare's PDF** gives each row of the table its line's colour. From the dark theme they didn't match.
-
-## [2026.12.8b3] — 2026-12-11
-
-- **Compare counts whole months only.** A month a chapter held only part of was averaged in with a whole one,
-  so the months either side of a change were skewed by which days they held. A part month is now left out
-  wherever the chapter has that month whole (give or take three days), and out of "Against the one before". One
-  that's all a chapter has is still a hollow dot.
-- **Compare says what it's showing.** A chapter longer than a year is folded onto one January to December, each
-  dot the average of its years: the line above the chart now says so, and the strip gives each chapter's dates
-  where they fit. The list of changes is now "Split at …", says that each tick starts a new chapter, and
-  no longer runs off the page.
-- **What a tariff's price change was.** Each price change in the Tariffs view's table now lists the prices that
-  moved, before and after with the difference — "peak 25.40p → 27.77p (+2.37p)" — VAT included. Hovering a
-  tariff says the same, as does Compare's list of changes.
-
-## [2026.12.8b2] — 2026-12-11
-
-- **Compare, a new Usage Stats view.** Pick an era, a tariff, or everything EMT holds, and it's broken into
-  chapters wherever your home or a tariff changed: solar, then solar with a battery, then those with a new
-  export tariff. Each chapter is a line over January to December of what a day averaged, so you can set one
-  June against another — in net cost, import, export, p/kWh, CO₂, solar yield or one device. You choose which
-  changes count, and the table sets each chapter against the one before over the months both had.
-
-## [2026.12.8b1] — 2026-12-11
-
-- **An expanded Overview card keeps up.** Opened large, a card kept the readings it had when you opened it:
-  a battery's level and gauges, the meter, the car, the heat pump, Carbon Intensity, the Agile cards'
-  prices and Smart Charging's list. They now update as the card does.
-- **A hidden Overview card stays hidden.** An Overview left open on another phone or computer, from before
-  you hid a card, brought it back the next time a card was hidden or shown there. Each change now touches
-  only its own card, and the Overview checks which cards are hidden when you return to it.
-
 ## [2026.12.7] — 2026-12-10
 
 - **Your Octopus credits on the bill.** Under the Total Bill, the Billing tab's bill card now lists the
@@ -249,45 +151,6 @@ internal name for everything before the first public release and never appears i
   now asks only for prices it doesn't hold yet, and the current export tariff only from when it began.
 - **Your home's eras are always in Span's list on Tariffs.** Refreshing the page while on the Tariffs view left
   them out until you opened another view.
-
-## [2026.12.7b3] — 2026-12-10
-
-- **Credits sit in the right bill.** 2026.12.7b2 placed credits by date until your statements arrived, which
-  could take a day, and would then have put them one bill late: Octopus's dates for a statement run a few days
-  into the next bill. A statement now goes with the bill it charges for.
-- **Your statements are asked for straight after the update**, going back to your first credit. Until they're
-  in, the heading says they haven't been read yet.
-
-## [2026.12.7b2] — 2026-12-10
-
-- **Credits match your statements.** A statement lists the credits made since the one before it, and the date
-  on each can fall outside the period, so the bill card, which went by that date, could put a credit in the
-  wrong bill. It now lists the credits on each period's statement, headed with the statement's own dates; those
-  made since your last statement show in the current period as "Not on a statement yet". Corrections a
-  statement lists, such as a reversed charge, are shown but not counted.
-- **No one else's account number.** Octopus titles a referral credit with the other customer's account number.
-  EMT shows it as "Referral reward", as your statement does, and no longer stores the number; one already
-  stored is removed when this version starts.
-- **Your home's eras are always in Span's list on Tariffs.** Refreshing the page while on the Tariffs view left
-  them out until you opened another view.
-
-## [2026.12.7b1] — 2026-12-10
-
-- **Your Octopus credits on the bill.** Under the Total Bill, the Billing tab's bill card now lists what
-  Octopus credited your account in the period, by the day it was paid, with their total and the bill after
-  credits. A Weekend Happy Hour credit says which hour it was for — "Sun 6 Dec, 11:00–12:00 · 10.0 kWh" —
-  and Saving Sessions and Power Ups you took part in are listed with the Octopoints they earned, beside the
-  points you hold. EMT asks Octopus once a day; corrections Octopus makes to a bill are left out.
-
-- **An export switch reprices the export since it.** EMT checks your agreements once a day, so a new
-  export tariff can be seen hours after it starts. The export in between kept the old tariff's rate —
-  and, as export has no bill from your supplier to settle it, kept it for good. Those half-hours are
-  now priced again at the new tariff's rates when the switch is taken, as import already was, and
-  any still waiting for their settled export are put right when it arrives; a rate you've set from a
-  sensor in Home Assistant is left alone.
-- **Fewer calls to your supplier for prices.** Each refresh asked for a tariff's whole price history —
-  an Agile Outgoing tariff's back to the first day EMT holds, 42 requests every six hours. A refresh
-  now asks only for prices it doesn't hold yet, and the current export tariff only from when it began.
 
 ## [2026.12.6] — 2026-12-10
 
@@ -316,30 +179,15 @@ internal name for everything before the first public release and never appears i
   the car out of Direct import by your supplier's figures — but in CO₂ the car showed none and Direct kept
   it all. The car now carries its carbon, at each half-hour's grid intensity, and Direct the rest; the
   totals don't change.
-
-## [2026.12.5b4] — 2026-12-09
-
 - **The table follows your pointer.** Hovering a bar in Usage Stats lights its row in the table below, the
   column of the part of the bar you're over, and the figure where they meet, and the table scrolls smoothly to
   the row. In Rate brackets it lights the bracket's row. It clears when you move off the chart; on a phone a
   tap lights them without scrolling the page.
-
-## [2026.12.5b3] — 2026-12-09
-
 - **One re-fetch is enough on a day the battery covered.** When your battery or solar covers the
   house, your meter's reading can stand still for a half-hour where your supplier's figures show
   0.001 kWh. A re-fetch asked for bills only where EMT had seen use, so those half-hours got their
   reading but not their bill, and stayed unsettled until a second re-fetch. They're asked in the same
   re-fetch now.
-
-## [2026.12.5b2] — 2026-12-08
-
-- **The "now" line sits where now is.** On Span, the last month's bar ends today, so the line read as
-  nearly through it, past the bar; and it was placed across the bar's whole slot, gaps included. It now
-  takes the whole month or year, measured across the bar as drawn.
-
-## [2026.12.5b1] — 2026-12-08
-
 - **A re-fetch no longer reports a half-hour that's about to settle as a failure.** Where a re-fetch
   brings both a half-hour's settled reading and its bill, the bill settles it a few seconds later, once
   the reading is in. The re-fetch said the bill was stored but not re-settled, so it looked as if you
