@@ -5,6 +5,11 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.12-b2] — 2026-12-14
+
+- **A check of the store's Update button.** The same code as b1, here to check that Home Assistant offers a
+  `-bN` beta as an update, as it didn't for `2026.12.11b2`–`b4`.
+
 ## [2026.12.12-b1] — 2026-12-14
 
 - **The beta, in line with 2026.12.11.** The same code as EMT 2026.12.11, below, as the beta add-on. Betas
