@@ -50,7 +50,7 @@ class TheManifest(unittest.TestCase):
         self.assertEqual(json.loads(_read("repository.json"))["url"], "https://github.com/RGx01/EMT_beta")
         # the code's links stay EMT's (its issues); the update notice reads EMT_beta's releases, where its betas are
         # released (24 Nov 2026, the user): EMT's would never list a beta, and would offer the release it can't install
-        self.assertIn('"https://github.com/RGx01/EMT"', _read("build.yaml"))
+        self.assertIn('LABEL org.opencontainers.image.source="https://github.com/RGx01/EMT"', _read("Dockerfile"))
         self.assertIn("'https://github.com/RGx01/EMT/issues'", _read("web", "templates", "meter_config.html"))
         self.assertIn('_RELEASES_API = "https://api.github.com/repos/RGx01/EMT_beta/releases"', _read("web", "server.py"))
 

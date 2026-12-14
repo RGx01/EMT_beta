@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.11b4] — 2026-12-14
+
+- **No build.yaml warning in the Supervisor's log.** Home Assistant has deprecated the file that named EMT's base
+  image, and the Supervisor warned about it on each build. The Dockerfile now names it, the same Alpine 3.22 image
+  as before.
+
 ## [2026.12.11b3] — 2026-12-14
 
 - **A search on the help.** The box above the help's list of pages finds every part of the help holding all the
