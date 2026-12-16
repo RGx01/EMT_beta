@@ -5,6 +5,16 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.13-b1] — 2026-12-16
+
+- **The beta, in line with 2026.12.12.** The same code as EMT 2026.12.12, below, as the beta add-on.
+
+## [2026.12.12] — 2026-12-15
+
+- **Ready for a change Octopus has announced to its Mini telemetry.** Octopus will remove one of the figures EMT
+  asked for in each Home Mini reading, on or after 1 December 2027. EMT never used it, and no longer asks for it,
+  so Mini readings keep arriving after the change.
+
 ## [2026.12.12-b3] — 2026-12-15
 
 - **Ready for a change Octopus has announced to its Mini telemetry.** Octopus will remove one of the figures EMT
