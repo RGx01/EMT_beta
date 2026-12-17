@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.13-b2] — 2026-12-17
+
+- **Usage Stats' table stays lit when you move off a bar.** Hovering a bar lights its figure in the table below.
+  Moving off the bar now closes the bar's details and leaves the figure lit, until you reach another bar or leave
+  the chart.
+
 ## [2026.12.13-b1] — 2026-12-16
 
 - **The beta, in line with 2026.12.12.** The same code as EMT 2026.12.12, below, as the beta add-on.
