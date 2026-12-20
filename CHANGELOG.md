@@ -5,6 +5,11 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.14-b3] — 2026-12-20
+
+- **The log counts the re-asks apart.** A pass of Octopus asks now says how many were re-asked splits, and
+  how many of them Octopus had changed, rather than counting them all as bills cached.
+
 ## [2026.12.14-b2] — 2026-12-19
 
 - **Octopus's later House/EV split is picked up.** On an IOG-SMB tariff, Octopus sometimes changes how it
