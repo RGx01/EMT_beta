@@ -5,6 +5,13 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.15-b2] — 2026-12-21
+
+- **A device's half-hours no longer overlap.** While a car or battery was charging across a half-hour boundary,
+  EMT could count up to a minute of its energy in both half-hours, so the device's total read slightly high and
+  the house's slightly low. Each half-hour now ends where the next begins. The bill's total was not affected: it
+  comes from the main meter. This applies to half-hours from the update on; earlier ones stay as they are.
+
 ## [2026.12.15-b1] — 2026-12-20
 
 - **The beta, in line with 2026.12.14.** The same code as EMT 2026.12.14, below, as the beta add-on.
