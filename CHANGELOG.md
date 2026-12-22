@@ -5,6 +5,13 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.16-b2] — 2026-12-22
+
+- **Usage Stats' HH view keeps up with each new half-hour.** Left open on today's half-hours, the chart could move
+  its "now" line on without adding the half-hour that had just finished, most often when the page was in the
+  background. It affected Solar yield, Devices and Rate brackets, and lasted until something else changed or you
+  reloaded the page. The new bar now appears within a few minutes of the half-hour ending.
+
 ## [2026.12.16-b1] — 2026-12-22
 
 - **The beta, in line with 2026.12.15.** The same code as EMT 2026.12.15, below, as the beta add-on.
