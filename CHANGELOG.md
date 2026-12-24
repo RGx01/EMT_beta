@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.16-b3] — 2026-12-24
+
+- **EDF's free electricity credits, a first look (betas only).** EMT doesn't show EDF's credits, such as Power Perks
+  or Weekend Saver, on the bill yet, because we haven't seen how EDF lists them. With an EDF login, a beta now
+  reads them once a day and notes in the log and the support file what each is called and how many there are,
+  without amounts, dates or account details. If you're with EDF and have been paid one, a support file from the
+  beta would help. Nothing on your bill changes.
+
 ## [2026.12.16-b2] — 2026-12-22
 
 - **Usage Stats' HH view keeps up with each new half-hour.** Left open on today's half-hours, the chart could move
