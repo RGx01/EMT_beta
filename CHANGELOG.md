@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.16-b4] — 2026-12-26
+
+- **EDF's credits on the bill.** With an EDF login, the Billing tab's Bill Summary now lists the credits EDF has given
+  you, as it does for Octopus: Power Perks free electricity, the smart charging saving, a referral reward. Each is
+  shown under the statement it was on, with their total and the bill after credits. The Total Bill and the price of
+  each half-hour don't change. EDF doesn't say which hours a free electricity credit was for, so it shows by the
+  date it was given. If one doesn't match your EDF statement, please let us know.
+
 ## [2026.12.16-b3] — 2026-12-24
 
 - **EDF's free electricity credits, a first look (betas only).** EMT doesn't show EDF's credits, such as Power Perks
