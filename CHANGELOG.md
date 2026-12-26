@@ -5,6 +5,13 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.16-b5] — 2026-12-26
+
+- **A bump charge no longer uses up the 6-hour cap once it's billed.** On IOG-SMB, EMT left a bump out of the 6 hours,
+  then counted it when Octopus billed it at the off-peak rate. The Smart Charging card and the Overview could then
+  say you were over the cap, and smart charging later that day showed at the peak rate until its own bill arrived.
+  A bump now stays out of the count however it's billed. What it cost still follows Octopus's bill.
+
 ## [2026.12.16-b4] — 2026-12-26
 
 - **EDF's credits on the bill.** With an EDF login, the Billing tab's Bill Summary now lists the credits EDF has given
