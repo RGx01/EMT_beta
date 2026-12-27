@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.16-b6] — 2026-12-27
+
+- **The bill shows EV and Home lines only where your statement does.** That is IOG-SMB. On EDF's Intelligent tariff
+  and Octopus's older ones, the statement has one line per rate, but the Bill Summary split each rate into EV and
+  Home by EMT's own estimate. It now shows one line per rate there too, on earlier bills as well. In a billing
+  period where you moved to or from IOG-SMB, only its half-hours are split. The totals and prices are the same, and
+  the car still shows in the breakdown by meter, on the charts and in Usage Stats.
+
 ## [2026.12.16-b5] — 2026-12-26
 
 - **A bump charge no longer uses up the 6-hour cap once it's billed.** On IOG-SMB, EMT left a bump out of the 6 hours,
