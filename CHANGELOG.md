@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.16-b9] — 2026-12-27
+
+- **Help on your credits.** The Charts help now has a part on credits in Usage Stats: what **Free electricity** and
+  **All credits** each count, how to change their colour, and why a credit sits on the day it was credited, not the
+  day you earned it. Nothing else has changed since b8.
+
 ## [2026.12.16-b8] — 2026-12-27
 
 - **Choose the colour of your credits.** The credits in Usage Stats, new in b7, were always teal. The Charts page's
