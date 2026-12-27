@@ -5,6 +5,16 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.16-b7] — 2026-12-27
+
+- **Your credits in Usage Stats.** In Cost, a new **Inc. credits** box takes what your supplier has credited to you
+  off the net, as **Inc. standing charge** adds that. Choose **Free electricity** (Weekend Happy Hours, EDF's Power
+  Perks and the like) or **All credits**, which adds referrals, Octopoints and the rest. They're drawn below the axis
+  in their own colour, listed when you hover, and given a column in the table. Running total can include them too, or
+  show them on their own. Neither supplier says which day a credit was for, so each sits on its own date, or the
+  nearest day in the bill that lists it. No half-hour's price, device's cost or kWh changes, and the box is off until
+  you tick it. It's there only if you have credits, by the day or longer.
+
 ## [2026.12.16-b6] — 2026-12-27
 
 - **The bill shows EV and Home lines only where your statement does.** That is IOG-SMB. On EDF's Intelligent tariff
