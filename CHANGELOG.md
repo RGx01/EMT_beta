@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.16-b10] — 2026-12-28
+
+- **Bill totals are now after credits.** The Billing tab's headings and list of periods, and This Bill and This Year on
+  the Overview, showed the bill before your supplier's credits. They now show it after them, as the Bill Summary's
+  last line does, and say "after credits". So these totals are lower than before for any period with credits; one
+  without is unchanged. The Overview's cards gain a Credits line. The bill before credits is still the Bill
+  Summary's Total Bill, and Today is as it was.
+- **A bill in your favour reads "-£10.22"**, not "£-10.22", in the Billing tab's headings, list of periods and totals.
+
 ## [2026.12.16-b9] — 2026-12-27
 
 - **Help on your credits.** The Charts help now has a part on credits in Usage Stats: what **Free electricity** and
