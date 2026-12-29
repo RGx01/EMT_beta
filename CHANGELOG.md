@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b14] — 2026-12-29
+
+- **Tomorrow's plan on Usage Stats.** On **HH**, a **Tomorrow** button beside **Today** shows tomorrow's planned half-hours,
+  in kWh and in cost, while **Plan** is on and there is something planned. The standing charge is in it, and the
+  **Running total** starts again at midnight. The table has a **Planned** row in place of Totals. Past the end of
+  Predbat's plan the figures are dashes, and on Agile the costs appear once tomorrow's prices are out.
+- **The date picker stays open.** The plan's update each minute could close it while a date was being chosen.
+
 ## [2026.12.17-b13] — 2026-12-29
 
 - **The plan on Usage Stats has the half-hour under way.** Its hatched bar is what has been used and what is planned for
