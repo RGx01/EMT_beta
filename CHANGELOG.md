@@ -5,6 +5,13 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b4] — 2026-12-29
+
+- **Usage Stats' table draws cleanly in Safari.** With the page zoomed out, moving along the bars could leave yellow
+  lines in the table at the last half-hour you pointed at, until the mouse crossed them. Rows also showed through a
+  thin gap between the table's header and its Totals as it scrolled, in any browser. Only the drawing was wrong, not
+  the figures.
+
 ## [2026.12.17-b3] — 2026-12-29
 
 - **The solar forecast is on the Overview's Solar card.** In 2026.12.17-b2 it was on the battery card, where that has a
