@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b6] — 2026-12-29
+
+- **Solar yield keeps its latest half-hour after a restart.** When EMT started just before or on a half-hour, that
+  half-hour's yield could be missing from Usage Stats and the Overview until the next one ended. It now comes within a
+  few minutes.
+
 ## [2026.12.17-b5] — 2026-12-29
 
 - **The Overview's Solar card keeps up.** Its chart, "now" line and today's figure were read every five minutes, and are
