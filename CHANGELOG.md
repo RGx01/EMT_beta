@@ -5,6 +5,13 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b15] — 2026-12-29
+
+- **Tomorrow stays on screen.** On Usage Stats' **HH**, the chart went back to today whenever new readings arrived.
+- **Tomorrow's Running total reaches midnight.** Agile's prices stop at 23:00 in winter, and the line and the **Planned**
+  row stopped with them, even with nothing planned that needed a price. They stop there now only where something is
+  planned whose price isn't out yet.
+
 ## [2026.12.17-b14] — 2026-12-29
 
 - **Tomorrow's plan on Usage Stats.** On **HH**, a **Tomorrow** button beside **Today** shows tomorrow's planned half-hours,
