@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b8] — 2026-12-29
+
+- **Predbat's plan on the Overview.** If you run Predbat, the battery card's charge and Live Power's import and export
+  carry on past the "now" line, dashed, as Predbat plans them to midnight. Beside each figure since midnight is about
+  where the plan ends the day. Point at a chart for the planned figure at any time. While the plan is shown, yesterday's
+  line stops at "now"; **Plan** on either card turns it off. It is for show only: no cost or bill uses it. There is
+  nothing to set up. With more than one battery that has a charge sensor, only Live Power shows it, as Predbat's
+  charge is for all of them together.
+
 ## [2026.12.17-b7] — 2026-12-29
 
 - **The light theme stays light in Safari.** Safari's Adaptive Dark Mode could darken EMT's light theme, but not its
