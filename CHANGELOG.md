@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b12] — 2026-12-29
+
+- **What is planned, on Usage Stats.** On **HH**, today's half-hours still to come are hatched bars, in kWh and in cost. The
+  car is the charging your supplier has planned, the battery what it takes from the grid on Predbat's plan, and
+  everything else is Direct import, at your tariff's prices, planned charges and the 6-hour cap included. With Predbat
+  the export is there too, and **Running total** carries on dashed to midnight. The table and its totals are what was
+  used, as before. **Plan** beside the chart turns it off.
+
 ## [2026.12.17-b11] — 2026-12-29
 
 - **Power on the Agile cards, up to date.** The power line could stop up to 10 minutes before now. It now moves on every
