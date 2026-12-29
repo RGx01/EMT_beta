@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b9] — 2026-12-29
+
+- **Predbat's plan on the battery card's kWh view.** Its charging and discharging carry on past "now", as its charge
+  does. They are worked out from the planned charge, so they read a few per cent low, by the battery's losses.
+- **Plan no longer moves the chart.** Turning Predbat's plan on or off changed the scale. It now only adds or removes the
+  dashed lines.
+- **Yesterday stays with the plan on.** Its line runs to midnight again, and its figure always shows. On a card with no
+  room for everything, the planned end-of-day figure is left out; point at the chart for it.
+
 ## [2026.12.17-b8] — 2026-12-29
 
 - **Predbat's plan on the Overview.** If you run Predbat, the battery card's charge and Live Power's import and export
