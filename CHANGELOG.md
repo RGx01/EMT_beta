@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b3] — 2026-12-29
+
+- **The solar forecast is on the Overview's Solar card.** In 2026.12.17-b2 it was on the battery card, where that has a
+  PV gauge. The Solar card now shows what was made today, what is still forecast, and tomorrow.
+- **Today's solar yield on the Overview.** The Solar card has a small chart of what your panels made in each half-hour
+  today, with the forecast as a dashed line where you have one, and can now be expanded. With no Solar card, the
+  forecast is under the battery card's PV gauge, without the chart.
+
 ## [2026.12.17-b2] — 2026-12-28
 
 - **Your solar forecast in EMT.** With a solar forecast in Home Assistant (Solcast, Forecast.Solar and others), Usage
