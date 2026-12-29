@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b7] — 2026-12-29
+
+- **The light theme stays light in Safari.** Safari's Adaptive Dark Mode could darken EMT's light theme, but not its
+  charts, which left them hard to read. EMT now tells the browser which theme it is showing, and Safari leaves it as
+  you chose. A PDF export's page stays white too. In the dark theme, the browser's own controls, such as scrollbars and
+  date pickers, are now dark, and Settings' **Archive** and **Clear history** buttons are easier to read.
+- **The Overview's charts follow a change of theme at once.** The Solar card's forecast line, the Agile charts' text and
+  the small charts' "now" lines kept the old theme's colours for up to a minute.
+
 ## [2026.12.17-b6] — 2026-12-29
 
 - **Solar yield keeps its latest half-hour after a restart.** When EMT started just before or on a half-hour, that
