@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b10] — 2026-12-29
+
+- **The car's card always has its plan.** With nothing more planned today, as when the next charge is after midnight, the
+  dashed line now carries on level to midnight. b9 drew nothing, which looked like no plan. It shows on Intelligent
+  with EMT connected to Octopus, or with BottlecapDave's integration.
+
 ## [2026.12.17-b9] — 2026-12-29
 
 - **The car's planned charging.** On Intelligent, the car's card on the Overview carries on past "now" with the charging
