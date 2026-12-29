@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b5] — 2026-12-29
+
+- **The Overview's Solar card keeps up.** Its chart, "now" line and today's figure were read every five minutes, and are
+  now read every minute, as the other power cards' are. A finished half-hour's bar appears within about five minutes
+  of its end; the wait is for Home Assistant's own statistics.
+
 ## [2026.12.17-b4] — 2026-12-29
 
 - **Taller charts on the Overview's power cards.** The gap between a card's title and its gauges is closed up, and the
