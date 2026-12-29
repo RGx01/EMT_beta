@@ -5,6 +5,16 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b16] — 2026-12-29
+
+- **Favourite charts.** **☆** on Usage Stats keeps the chart, with its settings, under a name of your choice. Favourites
+  are listed under **Charts** in the menu, below Billing, Heatmaps and Usage Stats, for everyone who uses this EMT. One
+  opens on today, or this billing period, unless you choose another. Change a setting on one and **Update** keeps it, or
+  **Save as new** makes another. Click **★** to rename or remove it. **Favourite charts** in the ⚙︎ menu has the order,
+  and a file to share them. They are in EMT's backups.
+- **A calendar month stays on screen.** On Usage Stats' **Day** with **Calendar**, an earlier month could go back to the
+  latest one when new readings arrived.
+
 ## [2026.12.17-b15] — 2026-12-29
 
 - **Tomorrow stays on screen.** On Usage Stats' **HH**, the chart went back to today whenever new readings arrived.
