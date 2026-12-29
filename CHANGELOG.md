@@ -7,6 +7,12 @@ internal name for everything before the first public release and never appears i
 
 ## [2026.12.17-b9] — 2026-12-29
 
+- **The car's planned charging.** On Intelligent, the car's card on the Overview carries on past "now" with the charging
+  Octopus has planned, dashed, to midnight. It needs neither Predbat nor another integration. With Predbat, Live
+  Power's planned import includes the car too, unless Predbat has already counted it. With more than one car it is not
+  on their cards, as the plan is for all of them together.
+- **Predbat's plan is as new as Predbat's own.** A new plan shows within seconds of Predbat publishing it, where it could
+  be up to two minutes behind.
 - **Predbat's plan on the battery card's kWh view.** Its charging and discharging carry on past "now", as its charge
   does. They are worked out from the planned charge, so they read a few per cent low, by the battery's losses.
 - **Plan no longer moves the chart.** Turning Predbat's plan on or off changed the scale. It now only adds or removes the
