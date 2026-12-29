@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b19] — 2026-12-29
+
+- **Planned export on Solar yield.** With Predbat, ticking **Export** on Usage Stats' **Solar yield**, **HH**, also shows the
+  export it has planned, as hatched bars, for the rest of today and for tomorrow. The table has it too, marked ≈, with a
+  **With plan** row under today's **Totals**. **Tomorrow** is there for it even with no solar forecast.
+
 ## [2026.12.17-b18] — 2026-12-29
 
 - **A wider menu.** Drag the menu's right edge to change its width, so that long favourite names fit; double-click the edge
