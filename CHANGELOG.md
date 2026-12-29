@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b11] — 2026-12-29
+
+- **Power on the Agile cards, up to date.** The power line could stop up to 10 minutes before now. It now moves on every
+  half a minute, with the price now, and shows each minute rather than five-minute averages.
+- **Predbat's plan on the Agile cards.** Its planned import and export carry on past now as a dashed line, the average of
+  each half-hour, for as far as there are prices. The car's planned charging is on the import, unless Predbat has
+  already counted it. Point at a half-hour for the figure. **Plan** turns it off and on, with the other cards' plans.
+
 ## [2026.12.17-b10] — 2026-12-29
 
 - **The car's card always has its plan.** With nothing more planned today, as when the next charge is after midnight, the
