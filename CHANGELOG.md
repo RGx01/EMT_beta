@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b17] — 2026-12-29
+
+- **The same chart as a favourite for today and for tomorrow.** On Usage Stats' **HH**, today, tomorrow and yesterday each
+  have their own **☆**. In b16, a chart kept for today could not be added for tomorrow as well. The box behind **★** also
+  has **Save as new**. Favourites saved in b16 stay as they are.
+- **Tomorrow's solar forecast.** On Usage Stats' **Solar yield**, **HH** has a **Tomorrow** button beside **Today** while
+  your forecast covers tomorrow and **Forecast** is ticked. A favourite can open there too.
+
 ## [2026.12.17-b16] — 2026-12-29
 
 - **Favourite charts.** **☆** on Usage Stats keeps the chart, with its settings, under a name of your choice. Favourites
