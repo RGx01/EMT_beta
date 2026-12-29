@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b13] — 2026-12-29
+
+- **The plan on Usage Stats has the half-hour under way.** Its hatched bar is what has been used and what is planned for
+  the rest of it, brought up to date each minute. b12 started at the next half-hour.
+- **The plan is in the data table.** On **HH**, the planned half-hours are in italics, marked ≈. **Totals** are still only
+  what was used, and a **With plan** row under them adds what is planned. A device with no plan of its own shows a dash,
+  as what it will use is in Direct import. **Plan** beside the chart turns it all off.
+
 ## [2026.12.17-b12] — 2026-12-29
 
 - **What is planned, on Usage Stats.** On **HH**, today's half-hours still to come are hatched bars, in kWh and in cost. The
