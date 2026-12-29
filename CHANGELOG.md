@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b18] — 2026-12-29
+
+- **A wider menu.** Drag the menu's right edge to change its width, so that long favourite names fit; double-click the edge
+  to go back. Each browser keeps its own width. On a phone the width is fixed, a little wider than before.
+- **A long menu scrolls.** With many favourites, the list ran off the bottom and took the version line with it.
+
 ## [2026.12.17-b17] — 2026-12-29
 
 - **The same chart as a favourite for today and for tomorrow.** On Usage Stats' **HH**, today, tomorrow and yesterday each
