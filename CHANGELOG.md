@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b20] — 2026-12-30
+
+- **The Overview spreads out its refreshes.** Its cards all asked for their figures at the same moment each minute, which
+  filled the log with "Task queue depth" warnings. Each is still refreshed as often, a few seconds apart. Opening the page
+  can still log a few.
+- **A support file's recent errors are easier to see.** Its list of them counts those warnings in one line instead of
+  listing each, so that they cannot hide an error. The log still has them all.
+
 ## [2026.12.17-b19] — 2026-12-29
 
 - **Planned export on Solar yield.** With Predbat, ticking **Export** on Usage Stats' **Solar yield**, **HH**, also shows the
