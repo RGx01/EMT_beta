@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.0-b1] — 2026-12-30
+
+- **The next release will be 2027.1.0.** This beta carries on from 2026.12.17-b21, with everything the 2026.12.17 betas
+  had. EMT itself has a 2026.12.17 too: it holds only the fix below, and the betas' features come to it in 2027.1.0.
+- **A v4 backup that began on version 2.0 can be restored.** Some were refused with "This backup holds data this version
+  of EMT does not know how to import (column meters.supplier)". The column is an empty one an early v4 update left
+  behind, and EMT now ignores it. If your backup was refused for this, restore it again.
+
 ## [2026.12.17-b21] — 2026-12-30
 
 - **Solar yield arrives sooner.** A half-hour's yield took about three minutes to show on the Overview and in Usage
