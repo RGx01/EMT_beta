@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.0-b2] — 2026-12-30
+
+- **Four strings fit on the Solar card.** With four strings on one inverter, the Overview squeezed their dials into one
+  row and the names ran into each other. They are now two rows of two at full size, and a name too long for its dial is
+  cut short: point at it for the whole of it.
+
 ## [2027.1.0-b1] — 2026-12-30
 
 - **The next release will be 2027.1.0.** This beta carries on from 2026.12.17-b21, with everything the 2026.12.17 betas
