@@ -5,6 +5,11 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2026.12.17-b21] — 2026-12-30
+
+- **Solar yield arrives sooner.** A half-hour's yield took about three minutes to show on the Overview and in Usage
+  Stats. It now takes about one, and if Home Assistant isn't ready EMT asks again each minute, for five minutes at most.
+
 ## [2026.12.17-b20] — 2026-12-30
 
 - **The Overview spreads out its refreshes.** Its cards all asked for their figures at the same moment each minute, which
