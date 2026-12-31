@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.0-b3] — 2026-12-31
+
+- **Add device works with an ad blocker on.** Settings → **+ Add device** could show no devices to choose from, because
+  ad blockers took the buttons for adverts and hid them.
+- **The logo no longer flickers as you move between pages.** It was asked for again on every page, Settings and Help
+  included. Your browser now keeps it until EMT is updated, and the menu below it no longer moves while it loads.
+- **Tidier fields in Settings.** A number no longer runs into its up and down arrows, and the notes about the postcode,
+  the timezone and the supplier line up with their fields.
+
 ## [2027.1.0-b2] — 2026-12-30
 
 - **Four strings fit on the Solar card.** With four strings on one inverter, the Overview squeezed their dials into one
