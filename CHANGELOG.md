@@ -5,211 +5,87 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
-## [2027.1.0-b7] — 2026-12-31
+## [2027.1.1-b1] — 2027-01-01
 
-- **Folders for favourites.** On Charts, unlock the padlock beside **Favourites** in the menu to drag favourites into order
-  and into folders. **+ New folder** makes one; removing a folder leaves its favourites in the menu. The box behind the star has the
-  folder too. Everyone who uses this EMT has the same folders, and each browser remembers which are closed.
+- **The beta, in line with 2027.1.0.** The same code as EMT 2027.1.0, below, as the beta add-on.
 
-## [2027.1.0-b6] — 2026-12-31
-
-- **Undo after updating a favourite.** Pressed **★ Update** by mistake? **↺ Undo**, beside the star, puts the favourite
-  back as it was. It is there until you go to another chart or reload the page.
-
-## [2027.1.0-b5] — 2026-12-31
-
-- **Tariffs and Eras by the year.** Usage Stats' **Year** bars could show your tariffs and eras only on a **Span**. They
-  now do on a **Period** too, for billing and calendar years, with the "now" line.
-
-## [2027.1.0-b4] — 2026-12-31
-
-- **The Carbon tab's boxes line up.** In Settings → Carbon, each box sat further left or right with the length of its unit.
-  They now all start at the same place.
-
-## [2027.1.0-b3] — 2026-12-31
-
-- **Add device works with an ad blocker on.** Settings → **+ Add device** could show no devices to choose from, because
-  ad blockers took the buttons for adverts and hid them.
-- **The logo no longer flickers as you move between pages.** It was asked for again on every page, Settings and Help
-  included. Your browser now keeps it until EMT is updated, and the menu below it no longer moves while it loads.
-- **Tidier fields in Settings.** A number no longer runs into its up and down arrows, and the notes about the postcode,
-  the timezone and the supplier line up with their fields.
-
-## [2027.1.0-b2] — 2026-12-30
-
-- **Four strings fit on the Solar card.** With four strings on one inverter, the Overview squeezed their dials into one
-  row and the names ran into each other. They are now two rows of two at full size, and a name too long for its dial is
-  cut short: point at it for the whole of it.
-
-## [2027.1.0-b1] — 2026-12-30
-
-- **The next release will be 2027.1.0.** This beta carries on from 2026.12.17-b21, with everything the 2026.12.17 betas
-  had. EMT itself has a 2026.12.17 too: it holds only the fix below, and the betas' features come to it in 2027.1.0.
-- **A v4 backup that began on version 2.0 can be restored.** Some were refused with "This backup holds data this version
-  of EMT does not know how to import (column meters.supplier)". The column is an empty one an early v4 update left
-  behind, and EMT now ignores it. If your backup was refused for this, restore it again.
-
-## [2026.12.17-b21] — 2026-12-30
-
-- **Solar yield arrives sooner.** A half-hour's yield took about three minutes to show on the Overview and in Usage
-  Stats. It now takes about one, and if Home Assistant isn't ready EMT asks again each minute, for five minutes at most.
-
-## [2026.12.17-b20] — 2026-12-30
-
-- **The Overview spreads out its refreshes.** Its cards all asked for their figures at the same moment each minute, which
-  filled the log with "Task queue depth" warnings. Each is still refreshed as often, a few seconds apart. Opening the page
-  can still log a few.
-- **A support file's recent errors are easier to see.** Its list of them counts those warnings in one line instead of
-  listing each, so that they cannot hide an error. The log still has them all.
-
-## [2026.12.17-b19] — 2026-12-29
-
-- **Planned export on Solar yield.** With Predbat, ticking **Export** on Usage Stats' **Solar yield**, **HH**, also shows the
-  export it has planned, as hatched bars, for the rest of today and for tomorrow. The table has it too, marked ≈, with a
-  **With plan** row under today's **Totals**. **Tomorrow** is there for it even with no solar forecast.
-
-## [2026.12.17-b18] — 2026-12-29
-
-- **A wider menu.** Drag the menu's right edge to change its width, so that long favourite names fit; double-click the edge
-  to go back. Each browser keeps its own width. On a phone the width is fixed, a little wider than before.
-- **A long menu scrolls.** With many favourites, the list ran off the bottom and took the version line with it.
-
-## [2026.12.17-b17] — 2026-12-29
-
-- **The same chart as a favourite for today and for tomorrow.** On Usage Stats' **HH**, today, tomorrow and yesterday each
-  have their own **☆**. In b16, a chart kept for today could not be added for tomorrow as well. The box behind **★** also
-  has **Save as new**. Favourites saved in b16 stay as they are.
-- **Tomorrow's solar forecast.** On Usage Stats' **Solar yield**, **HH** has a **Tomorrow** button beside **Today** while
-  your forecast covers tomorrow and **Forecast** is ticked. A favourite can open there too.
-
-## [2026.12.17-b16] — 2026-12-29
+## [2027.1.0] — 2027-01-01
 
 - **Favourite charts.** **☆** on Usage Stats keeps the chart, with its settings, under a name of your choice. Favourites
   are listed under **Charts** in the menu, below Billing, Heatmaps and Usage Stats, for everyone who uses this EMT. One
   opens on today, or this billing period, unless you choose another. Change a setting on one and **Update** keeps it, or
-  **Save as new** makes another. Click **★** to rename or remove it. **Favourite charts** in the ⚙︎ menu has the order,
-  and a file to share them. They are in EMT's backups.
-- **A calendar month stays on screen.** On Usage Stats' **Day** with **Calendar**, an earlier month could go back to the
-  latest one when new readings arrived.
-
-## [2026.12.17-b15] — 2026-12-29
-
-- **Tomorrow stays on screen.** On Usage Stats' **HH**, the chart went back to today whenever new readings arrived.
-- **Tomorrow's Running total reaches midnight.** Agile's prices stop at 23:00 in winter, and the line and the **Planned**
-  row stopped with them, even with nothing planned that needed a price. They stop there now only where something is
-  planned whose price isn't out yet.
-
-## [2026.12.17-b14] — 2026-12-29
-
-- **Tomorrow's plan on Usage Stats.** On **HH**, a **Tomorrow** button beside **Today** shows tomorrow's planned half-hours,
-  in kWh and in cost, while **Plan** is on and there is something planned. The standing charge is in it, and the
-  **Running total** starts again at midnight. The table has a **Planned** row in place of Totals. Past the end of
-  Predbat's plan the figures are dashes, and on Agile the costs appear once tomorrow's prices are out.
-- **The date picker stays open.** The plan's update each minute could close it while a date was being chosen.
-
-## [2026.12.17-b13] — 2026-12-29
-
-- **The plan on Usage Stats has the half-hour under way.** Its hatched bar is what has been used and what is planned for
-  the rest of it, brought up to date each minute. b12 started at the next half-hour.
-- **The plan is in the data table.** On **HH**, the planned half-hours are in italics, marked ≈. **Totals** are still only
-  what was used, and a **With plan** row under them adds what is planned. A device with no plan of its own shows a dash,
-  as what it will use is in Direct import. **Plan** beside the chart turns it all off.
-
-## [2026.12.17-b12] — 2026-12-29
-
+  **Save as new** makes another; **Undo** takes back an **Update**. The same chart can be kept for today and for tomorrow. Click **★** to rename or remove
+  it. **Favourite charts** in the ⚙︎ menu has the order, and a file to share them. They are in EMT's backups.
+- **Folders for favourites.** On Charts, unlock the padlock beside **Favourites** in the menu to drag favourites into order
+  and into folders. **+ New folder** makes one; removing a folder leaves its favourites in the menu. The box behind the star has the
+  folder too. Everyone who uses this EMT has the same folders, and each browser remembers which are closed.
+- **Your solar forecast in EMT.** With a solar forecast in Home Assistant (Solcast, Forecast.Solar and others), Usage
+  Stats' **Solar yield** draws it as a dashed line over the half-hours in **HH**, with a **Tomorrow** button beside
+  **Today** and a **Forecast** box to turn it off, and the Overview's Solar card shows what was made today, what is
+  still forecast, and tomorrow. EMT uses the one chosen on Home Assistant's Energy dashboard; Solcast works without
+  that, from its own sensors. If you have more than one, choose in Settings → Site → **Solar**. It is for show only:
+  no cost or bill uses it.
+- **Planned export on Solar yield.** With Predbat, ticking **Export** on **HH** also shows the export it has planned, as
+  hatched bars, for the rest of today and for tomorrow. The table has it too, marked ≈.
+- **Today's solar yield on the Overview.** The Solar card has a small chart of what your panels made in each half-hour
+  today, with the forecast as a dashed line where you have one, and can now be expanded. With no Solar card, the
+  forecast is under the battery card's PV gauge, without the chart.
+- **Four strings fit on the Solar card.** With four strings on one inverter, the Overview squeezed their dials into one
+  row and the names ran into each other. They are now two rows of two at full size, and a name too long for its dial is
+  cut short: point at it for the whole of it.
+- **What is planned, on the Overview.** The small charts carry on past the "now" line, dashed, to midnight. If you run
+  Predbat, the battery card (its charge, or its energy in kWh) and Live Power's import and export follow its plan, and
+  change as soon as Predbat does. On Intelligent, the car's card shows the charging Octopus has planned, with or without
+  Predbat, level to midnight if nothing more is planned today, and the planned import includes it. Where the card has room, the figure after the arrow is about where the
+  day ends. Point at a chart for the planned figure at any time. **Plan** on any of the cards turns it off. It is for
+  show only: no cost or bill uses it. There is nothing to set up. With more than one battery that has a charge sensor,
+  or more than one car, it is not on their cards, as the plan is for all of them together.
 - **What is planned, on Usage Stats.** On **HH**, today's half-hours still to come are hatched bars, in kWh and in cost. The
   car is the charging your supplier has planned, the battery what it takes from the grid on Predbat's plan, and
   everything else is Direct import, at your tariff's prices, planned charges and the 6-hour cap included. With Predbat
-  the export is there too, and **Running total** carries on dashed to midnight. The table and its totals are what was
-  used, as before. **Plan** beside the chart turns it off.
-
-## [2026.12.17-b11] — 2026-12-29
-
+  the export is there too, and **Running total** carries on dashed to midnight. The half-hour under way is what
+  has been used and what is planned for the rest of it. The table has the planned half-hours too, marked ≈, with a
+  **With plan** row under **Totals**, which stay what was used. **Tomorrow**, beside **Today**, shows the whole of
+  tomorrow's plan. **Plan** beside the chart turns it off.
+- **A wider menu.** Drag the menu's right edge to change its width, so that long favourite names fit; double-click the edge
+  to go back. Each browser keeps its own width. A long list now scrolls, and the menu on a phone is a little wider.
+- **The Overview spreads out its refreshes.** Its cards all asked for their figures at the same moment each minute, which
+  filled the log with "Task queue depth" warnings. Each is still refreshed as often, a few seconds apart. A support
+  file's list of recent errors now counts those warnings instead of listing them, so that they cannot hide an error.
 - **Power on the Agile cards, up to date.** The power line could stop up to 10 minutes before now. It now moves on every
-  half a minute, with the price now, and shows each minute rather than five-minute averages.
-- **Predbat's plan on the Agile cards.** Its planned import and export carry on past now as a dashed line, the average of
-  each half-hour, for as far as there are prices. The car's planned charging is on the import, unless Predbat has
-  already counted it. Point at a half-hour for the figure. **Plan** turns it off and on, with the other cards' plans.
-
-## [2026.12.17-b10] — 2026-12-29
-
-- **The car's card always has its plan.** With nothing more planned today, as when the next charge is after midnight, the
-  dashed line now carries on level to midnight. b9 drew nothing, which looked like no plan. It shows on Intelligent
-  with EMT connected to Octopus, or with BottlecapDave's integration.
-
-## [2026.12.17-b9] — 2026-12-29
-
-- **The car's planned charging.** On Intelligent, the car's card on the Overview carries on past "now" with the charging
-  Octopus has planned, dashed, to midnight. It needs neither Predbat nor another integration. With Predbat, Live
-  Power's planned import includes the car too, unless Predbat has already counted it. With more than one car it is not
-  on their cards, as the plan is for all of them together.
-- **Predbat's plan is as new as Predbat's own.** A new plan shows within seconds of Predbat publishing it, where it could
-  be up to two minutes behind.
-- **Predbat's plan on the battery card's kWh view.** Its charging and discharging carry on past "now", as its charge
-  does. They are worked out from the planned charge, so they read a few per cent low, by the battery's losses.
-- **Plan no longer moves the chart.** Turning Predbat's plan on or off changed the scale. It now only adds or removes the
-  dashed lines.
-- **Yesterday stays with the plan on.** Its line runs to midnight again, and its figure always shows. On a card with no
-  room for everything, the planned end-of-day figure is left out; point at the chart for it.
-
-## [2026.12.17-b8] — 2026-12-29
-
-- **Predbat's plan on the Overview.** If you run Predbat, the battery card's charge and Live Power's import and export
-  carry on past the "now" line, dashed, as Predbat plans them to midnight. Beside each figure since midnight is about
-  where the plan ends the day. Point at a chart for the planned figure at any time. While the plan is shown, yesterday's
-  line stops at "now"; **Plan** on either card turns it off. It is for show only: no cost or bill uses it. There is
-  nothing to set up. With more than one battery that has a charge sensor, only Live Power shows it, as Predbat's
-  charge is for all of them together.
-
-## [2026.12.17-b7] — 2026-12-29
-
-- **The light theme stays light in Safari.** Safari's Adaptive Dark Mode could darken EMT's light theme, but not its
-  charts, which left them hard to read. EMT now tells the browser which theme it is showing, and Safari leaves it as
-  you chose. A PDF export's page stays white too. In the dark theme, the browser's own controls, such as scrollbars and
-  date pickers, are now dark, and Settings' **Archive** and **Clear history** buttons are easier to read.
-- **The Overview's charts follow a change of theme at once.** The Solar card's forecast line, the Agile charts' text and
-  the small charts' "now" lines kept the old theme's colours for up to a minute.
-
-## [2026.12.17-b6] — 2026-12-29
-
+  half a minute, with the price now, and shows each minute rather than five-minute averages. With Predbat, its planned
+  import and export carry on past now as a dashed line, half-hour by half-hour, for as far as there are prices.
+- **Taller charts on the Overview's power cards.** The gap between a card's title and its gauges is closed up, and the
+  small chart has the room. The cards are the same size.
 - **Solar yield keeps its latest half-hour after a restart.** When EMT started just before or on a half-hour, that
   half-hour's yield could be missing from Usage Stats and the Overview until the next one ended. It now comes within a
   few minutes.
-
-## [2026.12.17-b5] — 2026-12-29
-
-- **The Overview's Solar card keeps up.** Its chart, "now" line and today's figure were read every five minutes, and are
-  now read every minute, as the other power cards' are. A finished half-hour's bar appears within about five minutes
-  of its end; the wait is for Home Assistant's own statistics.
-
-## [2026.12.17-b4] — 2026-12-29
-
-- **Taller charts on the Overview's power cards.** The gap between a card's title and its gauges is closed up, and the
-  small chart has the room. The cards are the same size.
+- **Solar yield arrives sooner.** A half-hour's yield took about three minutes to show on the Overview and in Usage
+  Stats. It now takes about one, and if Home Assistant isn't ready EMT asks again each minute.
 - **Usage Stats' table draws cleanly in Safari.** With the page zoomed out, moving along the bars could leave yellow
   lines in the table at the last half-hour you pointed at, until the mouse crossed them. Rows also showed through a
   thin gap between the table's header and its Totals as it scrolled, in any browser. Only the drawing was wrong, not
   the figures.
+- **The light theme stays light in Safari.** Safari's Adaptive Dark Mode could darken EMT's light theme, but not its
+  charts, which left them hard to read. EMT now tells the browser which theme it is showing, and Safari leaves it as
+  you chose. A PDF export's page stays white too. In the dark theme, the browser's own controls, such as scrollbars and
+  date pickers, are now dark, and Settings' **Archive** and **Clear history** buttons are easier to read.
+- **The Overview's charts follow a change of theme at once.** The Agile charts' text and the small charts' "now" lines
+  kept the old theme's colours for up to a minute.
+- **Add device works with an ad blocker on.** Settings → **+ Add device** could show no devices to choose from, because
+  ad blockers took the buttons for adverts and hid them.
+- **The logo no longer flickers as you move between pages.** It was asked for again on every page, Settings and Help
+  included. Your browser now keeps it until EMT is updated, and the menu below it no longer moves while it loads.
+- **Tariffs and Eras by the year.** Usage Stats' **Year** bars could show your tariffs and eras only on a **Span**. They
+  now do on a **Period** too, for billing and calendar years, with the "now" line.
+- **Tidier fields in Settings.** A number no longer runs into its up and down arrows, and the notes about the postcode,
+  the timezone and the supplier line up with their fields. On Carbon, the boxes start in line.
 
-## [2026.12.17-b3] — 2026-12-29
+## [2026.12.17] — 2026-12-30
 
-- **The solar forecast is on the Overview's Solar card.** In 2026.12.17-b2 it was on the battery card, where that has a
-  PV gauge. The Solar card now shows what was made today, what is still forecast, and tomorrow.
-- **Today's solar yield on the Overview.** The Solar card has a small chart of what your panels made in each half-hour
-  today, with the forecast as a dashed line where you have one, and can now be expanded. With no Solar card, the
-  forecast is under the battery card's PV gauge, without the chart.
-
-## [2026.12.17-b2] — 2026-12-28
-
-- **Your solar forecast in EMT.** With a solar forecast in Home Assistant (Solcast, Forecast.Solar and others), Usage
-  Stats' **Solar yield** draws it as a dashed line over the half-hours in **HH**, with a **Forecast** box to turn it
-  off, and the Overview's PV card shows what was made today, what is still forecast, and tomorrow. EMT uses the one
-  chosen on Home Assistant's Energy dashboard; Solcast works without that, from its own sensors. If you have more than
-  one, choose in Settings → Site → **Solar**. It is for show only: no cost or bill uses it.
-
-## [2026.12.17-b1] — 2026-12-28
-
-- **The beta, in line with 2026.12.16.** The same code as EMT 2026.12.16, below, as the beta add-on.
+- **A v4 backup that began on version 2.0 can be restored.** Some were refused with "This backup holds data this version
+  of EMT does not know how to import (column meters.supplier)". The column is an empty one an early v4 update left
+  behind, and EMT now ignores it. If your backup was refused for this, restore it again.
 
 ## [2026.12.16] — 2026-12-28
 
@@ -249,96 +125,12 @@ internal name for everything before the first public release and never appears i
   others, in the Charts page's **Bar colours**, and goes into the eras & colours file. The Charts help now explains credits,
   and why each sits on the day it was credited, not the day you earned it.
 
-## [2026.12.16-b10] — 2026-12-28
-
-- **Bill totals are now after credits.** The Billing tab's headings and list of periods, and This Bill and This Year on
-  the Overview, showed the bill before your supplier's credits. They now show it after them, as the Bill Summary's
-  last line does, and say "after credits". So these totals are lower than before for any period with credits; one
-  without is unchanged. The Overview's cards gain a Credits line. The bill before credits is still the Bill
-  Summary's Total Bill, and Today is as it was.
-- **A bill in your favour reads "-£10.22"**, not "£-10.22", in the Billing tab's headings, list of periods and totals.
-
-## [2026.12.16-b9] — 2026-12-27
-
-- **Help on your credits.** The Charts help now has a part on credits in Usage Stats: what **Free electricity** and
-  **All credits** each count, how to change their colour, and why a credit sits on the day it was credited, not the
-  day you earned it. Nothing else has changed since b8.
-
-## [2026.12.16-b8] — 2026-12-27
-
-- **Choose the colour of your credits.** The credits in Usage Stats, new in b7, were always teal. The Charts page's
-  **Bar colours** (its ⚙︎) now has a **Credits** row, if you have any, for the bars, the legend and the table. It
-  goes into the eras & colours file with the rest.
-
-## [2026.12.16-b7] — 2026-12-27
-
-- **Your credits in Usage Stats.** In Cost, a new **Inc. credits** box takes what your supplier has credited to you
-  off the net, as **Inc. standing charge** adds that. Choose **Free electricity** (Weekend Happy Hours, EDF's Power
-  Perks and the like) or **All credits**, which adds referrals, Octopoints and the rest. They're drawn below the axis
-  in their own colour, listed when you hover, and given a column in the table. Running total can include them too, or
-  show them on their own. Neither supplier says which day a credit was for, so each sits on its own date, or the
-  nearest day in the bill that lists it. No half-hour's price, device's cost or kWh changes, and the box is off until
-  you tick it. It's there only if you have credits, by the day or longer.
-
-## [2026.12.16-b6] — 2026-12-27
-
-- **The bill shows EV and Home lines only where your statement does.** That is IOG-SMB. On EDF's Intelligent tariff
-  and Octopus's older ones, the statement has one line per rate, but the Bill Summary split each rate into EV and
-  Home by EMT's own estimate. It now shows one line per rate there too, on earlier bills as well. In a billing
-  period where you moved to or from IOG-SMB, only its half-hours are split. The totals and prices are the same, and
-  the car still shows in the breakdown by meter, on the charts and in Usage Stats.
-
-## [2026.12.16-b5] — 2026-12-26
-
-- **A bump charge no longer uses up the 6-hour cap once it's billed.** On IOG-SMB, EMT left a bump out of the 6 hours,
-  then counted it when Octopus billed it at the off-peak rate. The Smart Charging card and the Overview could then
-  say you were over the cap, and smart charging later that day showed at the peak rate until its own bill arrived.
-  A bump now stays out of the count however it's billed. What it cost still follows Octopus's bill.
-
-## [2026.12.16-b4] — 2026-12-26
-
-- **EDF's credits on the bill.** With an EDF login, the Billing tab's Bill Summary now lists the credits EDF has given
-  you, as it does for Octopus: Power Perks free electricity, the smart charging saving, a referral reward. Each is
-  shown under the statement it was on, with their total and the bill after credits. The Total Bill and the price of
-  each half-hour don't change. EDF doesn't say which hours a free electricity credit was for, so it shows by the
-  date it was given. If one doesn't match your EDF statement, please let us know.
-
-## [2026.12.16-b3] — 2026-12-24
-
-- **EDF's free electricity credits, a first look (betas only).** EMT doesn't show EDF's credits, such as Power Perks
-  or Weekend Saver, on the bill yet, because we haven't seen how EDF lists them. With an EDF login, a beta now
-  reads them once a day and notes in the log and the support file what each is called and how many there are,
-  without amounts, dates or account details. If you're with EDF and have been paid one, a support file from the
-  beta would help. Nothing on your bill changes.
-
-## [2026.12.16-b2] — 2026-12-22
-
-- **Usage Stats' HH view keeps up with each new half-hour.** Left open on today's half-hours, the chart could move
-  its "now" line on without adding the half-hour that had just finished, most often when the page was in the
-  background. It affected Solar yield, Devices and Rate brackets, and lasted until something else changed or you
-  reloaded the page. The new bar now appears within a few minutes of the half-hour ending.
-
-## [2026.12.16-b1] — 2026-12-22
-
-- **The beta, in line with 2026.12.15.** The same code as EMT 2026.12.15, below, as the beta add-on.
-
 ## [2026.12.15] — 2026-12-22
 
 - **A device's half-hours no longer overlap.** While a car or battery was charging across a half-hour boundary,
   EMT could count up to a minute of its energy in both half-hours, so the device's total read slightly high and
   the house's slightly low. Each half-hour now ends where the next begins. The bill's total was not affected: it
   comes from the main meter. This applies to half-hours from the update on; earlier ones stay as they are.
-
-## [2026.12.15-b2] — 2026-12-21
-
-- **A device's half-hours no longer overlap.** While a car or battery was charging across a half-hour boundary,
-  EMT could count up to a minute of its energy in both half-hours, so the device's total read slightly high and
-  the house's slightly low. Each half-hour now ends where the next begins. The bill's total was not affected: it
-  comes from the main meter. This applies to half-hours from the update on; earlier ones stay as they are.
-
-## [2026.12.15-b1] — 2026-12-20
-
-- **The beta, in line with 2026.12.14.** The same code as EMT 2026.12.14, below, as the beta add-on.
 
 ## [2026.12.14] — 2026-12-20
 
@@ -351,24 +143,6 @@ internal name for everything before the first public release and never appears i
 - **The log counts the re-asks apart.** A pass of Octopus asks now says how many were re-asked splits, and
   how many of them Octopus had changed, rather than counting them all as bills cached.
 
-## [2026.12.14-b3] — 2026-12-20
-
-- **The log counts the re-asks apart.** A pass of Octopus asks now says how many were re-asked splits, and
-  how many of them Octopus had changed, rather than counting them all as bills cached.
-
-## [2026.12.14-b2] — 2026-12-19
-
-- **Octopus's later House/EV split is picked up.** On an IOG-SMB tariff, Octopus sometimes changes how it
-  splits a night between the car and the house a day or two after its first answer, with the same kWh in
-  each half-hour. EMT kept the first answer, so the car's figures could differ from Octopus's until you
-  re-fetched the day. EMT now asks Octopus once more about each night the car charged, 5 days after it,
-  and takes the new split if it has changed. Earlier nights since your IOG-SMB agreement began, whose split
-  EMT fetched within 5 days, are asked once after the update.
-
-## [2026.12.14-b1] — 2026-12-18
-
-- **The beta, in line with 2026.12.13.** The same code as EMT 2026.12.13, below, as the beta add-on.
-
 ## [2026.12.13] — 2026-12-18
 
 - **Usage Stats' table stays lit when you move off a bar.** Hovering a bar lights its figure in the table below.
@@ -380,47 +154,11 @@ internal name for everything before the first public release and never appears i
   again. A day chart's details now show on a bar only, as Usage Stats' do, so they no longer follow the pointer
   over the empty part of the chart.
 
-## [2026.12.13-b3] — 2026-12-18
-
-- **Billing's day tables follow the hover.** With a day's data table open, hovering a bar lights its half-hour's
-  row, the device's columns, and its kWh where they meet, as Usage Stats does. Moving off the bar leaves them
-  lit until you reach another bar, and they stay lit when you leave the chart, until you're on a day chart
-  again. A day chart's details now show on a bar only, as Usage Stats' do, so they no longer follow the pointer
-  over the empty part of the chart.
-- **Usage Stats' table stays lit when you leave the chart.** The figure a bar lit in the table below now stays
-  lit when the pointer leaves the chart, to be read there, until you're back on the chart.
-
-## [2026.12.13-b2] — 2026-12-17
-
-- **Usage Stats' table stays lit when you move off a bar.** Hovering a bar lights its figure in the table below.
-  Moving off the bar now closes the bar's details and leaves the figure lit, until you reach another bar or leave
-  the chart.
-
-## [2026.12.13-b1] — 2026-12-16
-
-- **The beta, in line with 2026.12.12.** The same code as EMT 2026.12.12, below, as the beta add-on.
-
 ## [2026.12.12] — 2026-12-15
 
 - **Ready for a change Octopus has announced to its Mini telemetry.** Octopus will remove one of the figures EMT
   asked for in each Home Mini reading, on or after 1 December 2027. EMT never used it, and no longer asks for it,
   so Mini readings keep arriving after the change.
-
-## [2026.12.12-b3] — 2026-12-15
-
-- **Ready for a change Octopus has announced to its Mini telemetry.** Octopus will remove one of the figures EMT
-  asked for in each Home Mini reading, on or after 1 December 2027. EMT never used it, and no longer asks for it,
-  so Mini readings keep arriving after the change.
-
-## [2026.12.12-b2] — 2026-12-14
-
-- **A check of the store's Update button.** The same code as b1, here to check that Home Assistant offers a
-  `-bN` beta as an update, as it didn't for `2026.12.11b2`–`b4`.
-
-## [2026.12.12-b1] — 2026-12-14
-
-- **The beta, in line with 2026.12.11.** The same code as EMT 2026.12.11, below, as the beta add-on. Betas
-  are `-bN` from this one, so Home Assistant offers each as an update.
 
 ## [2026.12.11] — 2026-12-14
 
@@ -442,37 +180,6 @@ internal name for everything before the first public release and never appears i
 - **No build.yaml warning in the Supervisor's log.** Home Assistant has deprecated the file that named EMT's base
   image, and the Supervisor warned about it on each build. The Dockerfile now names it, the same Alpine 3.22 image
   as before.
-
-## [2026.12.11b4] — 2026-12-14
-
-- **No build.yaml warning in the Supervisor's log.** Home Assistant has deprecated the file that named EMT's base
-  image, and the Supervisor warned about it on each build. The Dockerfile now names it, the same Alpine 3.22 image
-  as before.
-
-## [2026.12.11b3] — 2026-12-14
-
-- **A search on the help.** The box above the help's list of pages finds every part of the help holding all the
-  words you type, from any help page, with a line of each. A result opens its page at that part, with your words
-  marked.
-- **EMT's icon in Safari's tab on Logs and Help.** Safari showed no icon in the tab on those two pages, though
-  every page names the same one, written into the page. Each page now names the icon's file as well, for Safari to
-  load.
-
-## [2026.12.11b2] — 2026-12-14
-
-- **The Carbon Intensity card says when the forecast is short.** National Grid's forecast normally runs 48 hours
-  ahead. When they stop publishing it for a while, what they had runs out a half-hour at a time, and the card showed
-  a few bars and said nothing, as if EMT were at fault. It now says how far the forecast still reaches, when that's
-  under a day, and that National Grid has none for now when it has run out: before, that said the postcode might be
-  wrong. The bars fill again on their own once National Grid publishes.
-- **Help on eras and chapters.** Charts' help has a section of its own on what an era is, how to add one, what the
-  charts do with it, and how Compare cuts your history into chapters from your eras and tariffs, with examples:
-  solar then a battery, a battery replaced, a new export tariff, a heat pump and a tariff together, insulation and
-  a house move.
-
-## [2026.12.11b1] — 2026-12-13
-
-- **The beta, in line with 2026.12.10.** The same code as EMT 2026.12.10, below, as the beta add-on.
 
 ## [2026.12.10] — 2026-12-13
 
