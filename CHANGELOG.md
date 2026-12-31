@@ -5,6 +5,11 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.0-b4] — 2026-12-31
+
+- **The Carbon tab's boxes line up.** In Settings → Carbon, each box sat further left or right with the length of its unit.
+  They now all start at the same place.
+
 ## [2027.1.0-b3] — 2026-12-31
 
 - **Add device works with an ad blocker on.** Settings → **+ Add device** could show no devices to choose from, because
