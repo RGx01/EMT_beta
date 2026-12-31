@@ -5,6 +5,11 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.1-b4] — 2027-01-01
+
+- **The Agile cards' power line stands out from the bars.** On Overview, the planned power's dashes were hard to see on
+  yellow and green bars. The line now has an edge in the card's own colour, and the dashes are a little bolder.
+
 ## [2027.1.1-b3] — 2027-01-01
 
 - **Tariffs and eras line up with the bars.** On Usage Stats, tariff changes, price changes and eras were spread over the
