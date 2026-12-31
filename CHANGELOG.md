@@ -5,6 +5,11 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.0-b5] — 2026-12-31
+
+- **Tariffs and Eras by the year.** Usage Stats' **Year** bars could show your tariffs and eras only on a **Span**. They
+  now do on a **Period** too, for billing and calendar years, with the "now" line.
+
 ## [2027.1.0-b4] — 2026-12-31
 
 - **The Carbon tab's boxes line up.** In Settings → Carbon, each box sat further left or right with the length of its unit.
