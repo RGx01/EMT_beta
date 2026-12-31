@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.1-b3] — 2027-01-01
+
+- **Tariffs and eras line up with the bars.** On Usage Stats, tariff changes, price changes and eras were spread over the
+  gaps between the bars too, so that they drifted from the bar they belong to, most of all on **Year**, where one from
+  last month could sit to the right of "now". They are now placed across the bar itself, as "now" is.
+- **A PDF of a span says which span.** Exported from Usage Stats on **Span**, the line of settings at the top named the
+  years last chosen in another view, such as "Years 2025". It now has the span's name and dates. The PDF of
+  **Tariffs** named those years too, though it shows everything held, and now says so.
+
 ## [2027.1.1-b2] — 2027-01-01
 
 - **Your own icon for an era.** A home era of the kind **Other** can have an emoji as its icon: click one of a few, or
