@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.0-b7] — 2026-12-31
+
+- **Folders for favourites.** On Charts, unlock the padlock beside **Favourites** in the menu to drag favourites into order
+  and into folders. **+ New folder** makes one; removing a folder leaves its favourites in the menu. The box behind the star has the
+  folder too. Everyone who uses this EMT has the same folders, and each browser remembers which are closed.
+
 ## [2027.1.0-b6] — 2026-12-31
 
 - **Undo after updating a favourite.** Pressed **★ Update** by mistake? **↺ Undo**, beside the star, puts the favourite
