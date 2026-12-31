@@ -5,6 +5,11 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.0-b6] — 2026-12-31
+
+- **Undo after updating a favourite.** Pressed **★ Update** by mistake? **↺ Undo**, beside the star, puts the favourite
+  back as it was. It is there until you go to another chart or reload the page.
+
 ## [2027.1.0-b5] — 2026-12-31
 
 - **Tariffs and Eras by the year.** Usage Stats' **Year** bars could show your tariffs and eras only on a **Span**. They
