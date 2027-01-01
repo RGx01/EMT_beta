@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.1-b12] — 2027-01-01
+
+- **The standing charge of the day you change tariff.** A new tariff goes on sale before you join it. The last day or two on
+  your old tariff could be given the new one's standing charge when they settled, usually a few pence out. Each
+  day now takes the charge of the tariff you were on.
+- **Re-fetch checks the standing charge.** In Data Management, **Re-fetch from Octopus** on whole days now lists any day
+  whose standing charge is not its tariff's, and corrects it if you apply. To check days already stored,
+  re-fetch the days just before each change of tariff.
+
 ## [2027.1.1-b11] — 2027-01-01
 
 - **Net cost is rounded once, as your bill is.** Usage Stats, Insights, the Overview's **This Year** and Billing's period
