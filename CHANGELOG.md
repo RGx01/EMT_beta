@@ -5,6 +5,11 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.1-b7] — 2027-01-01
+
+- **Where from says when a price is an average.** In Compare, a rate that changed in the months compared is now marked
+  "on average", as it may be a price you never paid. Hover the line for each price and the dates it applied.
+
 ## [2027.1.1-b6] — 2027-01-01
 
 - **The period compared has its mix in figures too.** On Insights, the second generation mix bar lists each fuel's
