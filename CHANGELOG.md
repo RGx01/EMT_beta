@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.1-b10] — 2027-01-01
+
+- **Net rate on Insights.** The Usage tab shows what each kWh you imported cost you all told: import and standing
+  charge, less your export and any credits you include. It sits beside **Avg import rate**, and is the same figure as
+  Compare's **Net p/kWh**. With a comparison on, it shows how many pence it moved.
+- **Carbon compares the same days too.** Insights' Carbon tab set a month or year still running against the whole of the
+  earlier one, so on 1 January your carbon looked almost 100% down on last year. It now uses the same days of each, as
+  the Usage tab does, for the percentages, the list and the second generation mix bar, and says which days they are.
+
 ## [2027.1.1-b9] — 2027-01-01
 
 - **Import p/kWh in Compare.** What you paid for each kWh you imported, with no standing charge, export or credits in it:
