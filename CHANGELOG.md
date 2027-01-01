@@ -5,6 +5,15 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.1-b6] — 2027-01-01
+
+- **The period compared has its mix in figures too.** On Insights, the second generation mix bar lists each fuel's
+  percentage, as the first does.
+- **Credits in Compare.** Usage Stats' **Compare** now has the **Inc. credits** box, for the net cost and the net p/kWh:
+  what you paid a day, after what your supplier credited to you. Choose **Free electricity** or **All credits**, as on
+  the other charts. The table gains a Credits column, **Where from** shows how much of a difference they made, and
+  hovering a dot lists that month's. **Credits** can also be compared by itself. The box is off until you tick it.
+
 ## [2027.1.1-b5] — 2027-01-01
 
 - **Insights' grid generation mix is the period's.** "Grid generation mix this period" showed only about the last day,
