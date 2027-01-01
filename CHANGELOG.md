@@ -5,6 +5,13 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.1-b13] — 2027-01-01
+
+- **Days with the wrong standing charge are put right.** EMT corrects the days it stored with another of your tariffs'
+  standing charge, by itself, soon after the update. They are the last day or two before a change of tariff, and a few days from an early v4
+  import, at a change of price or of the clocks. A past bill or year can move, mostly by a few pence. No
+  other charge is touched, and the log lists each day with its old and new charge.
+
 ## [2027.1.1-b12] — 2027-01-01
 
 - **The standing charge of the day you change tariff.** A new tariff goes on sale before you join it. The last day or two on
