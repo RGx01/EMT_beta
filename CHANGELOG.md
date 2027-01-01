@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.1-b5] — 2027-01-01
+
+- **Insights' grid generation mix is the period's.** "Grid generation mix this period" showed only about the last day,
+  the same for a month as for a year, and nothing for an earlier period: each half-hour lost its mix when its settled
+  reading came. The mix is now kept, and EMT fetches it for your past half-hours from National Grid's public service,
+  newest first, over some hours after the update. Until a period is filled, a line says how much of its import the bar
+  covers. **vs Last Year** and the month comparisons show the other period's mix below it.
+
 ## [2027.1.1-b4] — 2027-01-01
 
 - **The Agile cards' power line stands out from the bars.** On Overview, the planned power's dashes were hard to see on
