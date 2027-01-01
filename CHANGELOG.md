@@ -5,6 +5,18 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.1-b11] — 2027-01-01
+
+- **Net cost is rounded once, as your bill is.** Usage Stats, Insights, the Overview's **This Year** and Billing's period
+  list rounded each day to the penny before adding the days up, so a month could be up to 3p away from its bill, and a year some
+  pence out. They now add up the full figures and round the total once. **Compare** and **Tariffs** give the same
+  figure as the rest. Each day is still shown to the penny, so adding up the days you see can differ by a few pence.
+  The **Rounding** step that b9 added to **Where from** has gone.
+- **December's credits stay in December.** A credit your supplier hadn't put on a statement yet counted on today's date, so on
+  1 January the Overview's **This Year**, and a month or year on the Billing tab, took December's credits from the old year into the new
+  one. From the day a new bill began until the old one's statement came, they would have moved to the new bill too, on every page. A credit
+  now counts on its own date everywhere, and stays with the bill it is dated in.
+
 ## [2027.1.1-b10] — 2027-01-01
 
 - **Net rate on Insights.** The Usage tab shows what each kWh you imported cost you all told: import and standing
