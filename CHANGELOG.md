@@ -5,6 +5,14 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.1-b9] — 2027-01-01
+
+- **Import p/kWh in Compare.** What you paid for each kWh you imported, with no standing charge, export or credits in it:
+  the same figure as **Avg import rate** in Insights. Net p/kWh is still there, for what each cost once those are counted.
+- **Compare and Tariffs give the same net cost as everywhere else.** They added up each day's cost before rounding it,
+  so a year could be some pence away from Billing, Insights and the other Usage Stats views, which round each day to the
+  penny as your bill does. They now do the same. **Where from** shows the pennies as a **Rounding** step.
+
 ## [2027.1.1-b8] — 2027-01-01
 
 - **Insights says where a difference in cost came from.** On the Usage tab, comparing a month or year now shows the
