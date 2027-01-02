@@ -321,8 +321,13 @@
           <div class="insight-metric-unit">kgCO₂</div>
         </div>
         <div class="insight-metric">
-          <div class="insight-metric-label">Your intensity</div>
-          <div class="insight-metric-value" id="sum-eff-int"></div>
+          <div class="insight-metric-label">Import intensity</div>
+          <div class="insight-metric-value" id="sum-imp-int"></div>
+          <div class="insight-metric-unit">gCO₂/kWh</div>
+        </div>
+        <div class="insight-metric" id="sum-net-int-wrap">
+          <div class="insight-metric-label">Intensity after export</div>
+          <div class="insight-metric-value" id="sum-net-int"></div>
           <div class="insight-metric-unit">gCO₂/kWh</div>
         </div>
         <div class="insight-metric">
@@ -366,11 +371,14 @@
       <div class="insight-footnote">
         Carbon intensity from <a href="https://carbonintensity.org.uk" target="_blank" rel="noopener">National Grid ESO</a>
         half-hourly regional API. Both figures are derived from recorded intensity at the time of each block.<br><br>
-        <strong>Your intensity vs grid average</strong> — your effective intensity is weighted by how much you consumed
-        or exported in each slot. The grid average is weighted equally across all slots. The comparison is only
+        <strong>Import intensity</strong> — the carbon in each kWh you bought, from the half-hours you bought it in.
+        <strong>Intensity after export</strong> — the same with your export's offset taken off: the net carbon over the
+        kWh you bought, as the net rate is for cost. Below zero, your export offset more than you imported.<br><br>
+        <strong>Import intensity vs grid average</strong> — the grid average counts every half-hour equally, so the
+        difference is down to when you imported. Export has no part in it. The comparison is only
         shown when you have solar, an EV or a battery — for import-only households without flexible loads the
         two figures will be nearly identical and the comparison adds little. A meaningful difference indicates
-        your consumption pattern was skewed toward cleaner or dirtier grid periods than average.<br><br>
+        you imported more in the cleaner or the dirtier grid periods.<br><br>
         Export offset assumes displaced generation at grid average intensity (conservative —
         <a href="{{ url_for('settings_page') }}?tab=carbon">edit in Settings</a>).
       </div>
@@ -518,6 +526,16 @@
           <div class="insight-metric-unit">kWh</div>
         </div>
         <div class="insight-metric">
+          <div class="insight-metric-label">From the grid</div>
+          <div class="insight-metric-value" id="hp-grid"></div>
+          <div class="insight-metric-unit">kWh</div>
+        </div>
+        <div class="insight-metric">
+          <div class="insight-metric-label">Carbon per kWh used</div>
+          <div class="insight-metric-value" id="hp-used-int"></div>
+          <div class="insight-metric-unit">gCO₂/kWh</div>
+        </div>
+        <div class="insight-metric">
           <div class="insight-metric-label">Heat delivered</div>
           <div class="insight-metric-value" id="hp-heat"></div>
           <div class="insight-metric-unit">kWh</div>
@@ -530,6 +548,8 @@
       </div>
       <div class="insight-equiv" id="hp-equiv"></div>
       <div class="insight-footnote">
+        Carbon is that of its energy from the grid. What it drew from your solar or battery adds none, and brings its
+        carbon per kWh used down.
         Heat delivered = electricity × COP. Gas equivalent = heat ÷ boiler efficiency × gas carbon factor.
         Crossover intensity shown is the grid intensity above which gas becomes cleaner than your heat pump.
         <a href="{{ url_for('settings_page') }}?tab=carbon">Edit assumptions →</a>
@@ -558,6 +578,11 @@
           <div class="insight-metric-value" id="ev-kwh"></div>
           <div class="insight-metric-unit">kWh</div>
         </div>
+        <div class="insight-metric" id="ev-grid-wrap" style="display:none;">
+          <div class="insight-metric-label">From the grid</div>
+          <div class="insight-metric-value" id="ev-grid"></div>
+          <div class="insight-metric-unit">kWh</div>
+        </div>
         <div class="insight-metric">
           <div class="insight-metric-label">Usable DC stored</div>
           <div class="insight-metric-value" id="ev-dc-kwh"></div>
@@ -568,6 +593,11 @@
           <div class="insight-metric-value" id="ev-intensity"></div>
           <div class="insight-metric-unit">gCO₂/kWh</div>
         </div>
+        <div class="insight-metric" id="ev-used-int-wrap" style="display:none;">
+          <div class="insight-metric-label">Carbon per kWh used</div>
+          <div class="insight-metric-value" id="ev-used-int"></div>
+          <div class="insight-metric-unit">gCO₂/kWh</div>
+        </div>
         <div class="insight-metric">
           <div class="insight-metric-label">vs grid average</div>
           <div class="insight-metric-value" id="ev-vs-grid"></div>
@@ -576,8 +606,8 @@
       </div>
       <div class="insight-equiv" id="ev-equiv"></div>
       <div class="insight-footnote">
-        EV carbon based on AC import × grid intensity at time of charging (smart-charge dispatch
-        on an Intelligent tariff, single-source). "Behind-meter avoided" is energy the car drew from
+        EV carbon is its energy from the grid × the grid intensity at the time of charging (smart-charge dispatch
+        on an Intelligent tariff, single-source). Solar or battery it drew adds none. "Behind-meter avoided" is energy the car drew from
         battery/solar that never crossed the grid meter — counted as avoided grid carbon.
         Mileage: AC import × charge efficiency (AC→DC loss) × EV efficiency (miles/kWh battery).
         Efficiency figure should be from your trip computer or manufacturer spec — not derived
@@ -776,6 +806,7 @@ function fmtKg(g) {
   return kg >= 10 ? kg.toFixed(1) : kg.toFixed(2);
 }
 function fmtInt(v) { return v != null ? Math.round(v) : '—'; }
+function fmtSignedInt(v) { var r = v != null ? Math.round(v) : null; return r == null ? '—' : r < 0 ? '−' + (-r) : String(r); }
 function fmtKwh(v) { return v != null ? v.toFixed(1) : '—'; }
 
 function periodLabel(p) {
@@ -985,18 +1016,18 @@ function renderInsights(d) {
   var hasFlexible = d.exp_kwh > 0.1 || Object.values(d.sub_meters || {}).some(function(m) {
     return ['ev_charger','ev','battery','inverter'].includes(m.meter_type) && m.imp_kwh > 0.1;
   });
-  if (d.effective_intensity != null && d.grid_avg_intensity != null && hasFlexible) {
-    var diff = d.effective_intensity - d.grid_avg_intensity;
+  if (d.import_intensity != null && d.grid_avg_intensity != null && hasFlexible) {
+    var diff = d.import_intensity - d.grid_avg_intensity;
     var pct  = Math.abs(Math.round(diff / d.grid_avg_intensity * 100));
     if (Math.abs(diff) < 5) {
       verdict.className = 'insight-verdict neutral';
-      verdict.textContent = '≈ Your consumption pattern matched the grid average intensity this period.';
+      verdict.textContent = '≈ The timing of your import matched the grid average intensity this period.';
     } else if (diff < 0) {
       verdict.className = 'insight-verdict positive';
-      verdict.textContent = '✓ Your consumption was weighted toward cleaner grid periods — ' + pct + '% below the grid average intensity.';
+      verdict.textContent = '✓ Your import was weighted toward cleaner grid periods — ' + pct + '% below the grid average intensity.';
     } else {
       verdict.className = 'insight-verdict negative';
-      verdict.textContent = '↑ Your consumption was weighted toward dirtier grid periods — ' + pct + '% above the grid average intensity. Shifting flexible loads (EV, battery) to lower-intensity windows could help.';
+      verdict.textContent = '↑ Your import was weighted toward dirtier grid periods — ' + pct + '% above the grid average intensity. Shifting flexible loads (EV, battery) to lower-intensity windows could help.';
     }
     verdict.style.display = '';
   } else {
@@ -1009,7 +1040,9 @@ function renderInsights(d) {
   } else {
     document.getElementById('sum-exp-wrap').style.display = 'none';
   }
-  document.getElementById('sum-eff-int').textContent  = fmtInt(d.effective_intensity);
+  document.getElementById('sum-imp-int').textContent  = fmtInt(d.import_intensity);
+  document.getElementById('sum-net-int').textContent  = fmtSignedInt(d.net_intensity);
+  document.getElementById('sum-net-int-wrap').style.display = d.exp_kwh > 0.01 ? '' : 'none';
   document.getElementById('sum-grid-int').textContent = fmtInt(d.grid_avg_intensity);
   document.getElementById('sum-ci-imp-kwh').textContent = d.ci_imp_kwh != null ? fmtKwh(d.ci_imp_kwh) : '—';
   if (d.ci_exp_kwh > 0.01) {
@@ -1125,7 +1158,7 @@ function renderInsights(d) {
     function(bat, $) {
       var bat_kg  = bat.carbon_g / 1000;
       var bat_int = bat.avg_charge_intensity != null ? bat.avg_charge_intensity
-                 : (bat.ci_imp_kwh > 0 ? bat.carbon_g / bat.ci_imp_kwh : null);
+                 : null;
       var grid_avg = d.grid_avg_intensity;
 
       $('card-battery').style.display = 'block';
@@ -1133,7 +1166,7 @@ function renderInsights(d) {
       $('bat-sub').textContent =
         'How cleanly your battery charged from the grid this period.';
       var ci_kwh_bat = bat.ci_imp_kwh || 0;
-      var bat_ac_kwh = ci_kwh_bat > 0 ? ci_kwh_bat : bat.imp_kwh;
+      var bat_ac_kwh = ci_kwh_bat > 0 ? bat.ci_grid_kwh : bat.imp_kwh;
       var bat_dc_kwh = bat_ac_kwh * (a.battery_roundtrip_efficiency || 0.85);
       $('bat-carbon').textContent   = bat_kg.toFixed(2);
       $('bat-kwh').textContent      = fmtKwh(bat_ac_kwh);
@@ -1153,11 +1186,11 @@ function renderInsights(d) {
           batLines.push('✓ Your battery preferentially charged during cleaner grid periods — <strong>' +
             bat_pct + '% below</strong> the grid average intensity. Good load-shifting behaviour.');
           // Estimate carbon saving vs charging at grid average
-          // Use ci_imp_kwh (only kWh with CI data) to match the intensity figures
-          var ci_bat_kwh = bat.ci_imp_kwh || 0;
+          // its grid kWh with carbon data, to match the intensity figures
+          var ci_bat_kwh = bat.ci_grid_kwh || 0;
           var saving_g = (grid_avg - bat_int) * ci_bat_kwh;
           if (saving_g > 100 && ci_bat_kwh > 0) {
-            var bat_ci_pct = bat.imp_kwh > 0 ? Math.round(ci_bat_kwh / bat.imp_kwh * 100) : 0;
+            var bat_ci_pct = bat.imp_kwh > 0 ? Math.round((bat.ci_imp_kwh || 0) / bat.imp_kwh * 100) : 0;
             batLines.push('Estimated saving vs charging at grid average: <strong>' +
               (saving_g / 1000).toFixed(2) + ' kgCO₂</strong>' +
               (bat_ci_pct < 80 ? ' (' + bat_ci_pct + '% carbon coverage — estimate)' : '') + '.');
@@ -1209,6 +1242,8 @@ function renderInsights(d) {
       var ci_kwh_hp = hp.ci_imp_kwh || 0;
       $('hp-carbon').textContent    = hp_kg.toFixed(2);
       $('hp-kwh').textContent       = ci_kwh_hp > 0 ? fmtKwh(ci_kwh_hp) : fmtKwh(hp.imp_kwh);
+      $('hp-grid').textContent      = ci_kwh_hp > 0 ? fmtKwh(hp.ci_grid_kwh) : '—';
+      $('hp-used-int').textContent  = fmtInt(hp.used_intensity);
       $('hp-heat').textContent      = fmtKwh(ci_kwh_hp > 0 ? ci_kwh_hp * cop : heat_kwh_total);
       $('hp-vs-gas').textContent    = gas_kg > 0 ? gas_kg.toFixed(2) : '—';
 
@@ -1224,10 +1259,6 @@ function renderInsights(d) {
       }
       hpLines.push('Grid crossover intensity: <strong>' + crossover + ' gCO₂/kWh</strong> — above this, a gas boiler would be cleaner. ' +
         'The UK grid rarely exceeds 400 gCO₂/kWh, so your heat pump is almost always cleaner than gas.');
-      if (hp.inverter_possible) {
-        hpLines.push('<em>⚠ This heat pump is marked as inverter-capable. Carbon shown assumes ' +
-          'full grid draw — actual carbon may be lower if solar or battery contributed.</em>');
-      }
       if (hp.carbon_g > 0) {
         var hpEquivStr = equivLines(hp.carbon_g, a, d.period_start, d.period_end, hp.data_start || d.data_start);
         if (hpEquivStr) hpLines.push(hpEquivStr);
@@ -1245,11 +1276,12 @@ function renderInsights(d) {
   });
   // Called even when the list is empty, so clones from a previous period are
   // cleared rather than left behind when the user moves to a range with no EV.
+  // hidden before the cards are copied from it: an earlier period's avoided carbon came with the copy
+  document.getElementById('ev-saving-wrap').style.display = 'none';
   carbonCardsFor('card-ev', evCarbonDevs, function(ev, $) {
         var ev_kg  = ev.carbon_g / 1000;
-        var ev_ci_kwh = ev.ci_imp_kwh || 0;
         var ev_int = ev.avg_charge_intensity != null ? Math.round(ev.avg_charge_intensity)
-                   : (ev_ci_kwh > 0 ? Math.round(ev.carbon_g / ev_ci_kwh) : null);
+                   : null;
         $('card-ev').style.display = 'block';
         $('ev-headline').textContent = ev_kg.toFixed(2) + ' kgCO₂';
         $('ev-sub').textContent = 'Carbon attributable to EV charging this period.';
@@ -1260,6 +1292,9 @@ function renderInsights(d) {
           : ev.imp_kwh * charge_eff_display;
         $('ev-carbon').textContent    = ev_kg.toFixed(2);
         $('ev-kwh').textContent       = ci_kwh_ev > 0 ? fmtKwh(ci_kwh_ev) : fmtKwh(ev.imp_kwh);
+        $('ev-grid').textContent      = ci_kwh_ev > 0 ? fmtKwh(ev.ci_grid_kwh) : '—';
+        $('ev-used-int').textContent  = fmtInt(ev.used_intensity);
+        $('ev-grid-wrap').style.display = $('ev-used-int-wrap').style.display = 'block';
         $('ev-dc-kwh').textContent    = fmtKwh(dc_kwh);
         $('ev-intensity').textContent = ev_int != null ? Math.round(ev_int) : '—';
         $('ev-vs-grid').textContent   = d.grid_avg_intensity != null ? Math.round(d.grid_avg_intensity) : '—';
@@ -1312,10 +1347,6 @@ function renderInsights(d) {
             evLines.push('<em>Carbon coverage ' + ci_pct + '% of charging kWh — per-mile carbon ' +
               'comparison needs more data to be reliable.</em>');
           }
-        }
-        if (ev.inverter_possible) {
-          evLines.push('<em>⚠ This EV charger is marked as inverter-capable. Carbon shown assumes ' +
-            'full grid draw — actual carbon may be lower if solar or battery contributed.</em>');
         }
         if (ev.carbon_g > 0) {
           var evEquivStr = equivLines(ev.carbon_g, a, d.period_start, d.period_end, ev.data_start || d.data_start);
@@ -1560,14 +1591,14 @@ function renderComparison(d, c, ag) {
     ));
   }
 
-  // Grid intensity — always show
-  if (d.effective_intensity != null && c.effective_intensity != null) {
-    var intPct = pct(d.effective_intensity, c.effective_intensity);
-    var intBetter = d.effective_intensity < c.effective_intensity;
+  // The import's intensity: what you bought, when you bought it
+  if (d.import_intensity != null && c.import_intensity != null) {
+    var intPct = pct(d.import_intensity, c.import_intensity);
+    var intBetter = d.import_intensity < c.import_intensity;
     lines.push(line(
       intBetter ? '✓' : '↑',
-      'Grid was <strong>' + Math.abs(intPct) + '% ' + (intBetter ? 'greener' : 'dirtier') + '</strong> '
-      + '(' + Math.round(d.effective_intensity) + ' vs ' + Math.round(c.effective_intensity) + ' gCO₂/kWh)',
+      'What you imported was <strong>' + Math.abs(intPct) + '% ' + (intBetter ? 'cleaner' : 'dirtier') + '</strong> '
+      + '(' + Math.round(d.import_intensity) + ' vs ' + Math.round(c.import_intensity) + ' gCO₂/kWh)',
       intBetter
     ));
   }
@@ -1593,7 +1624,7 @@ function renderComparison(d, c, ag) {
     if (sm.meter_type === 'ev_charger' || sm.meter_type === 'ev') {
       evKwh += sm.imp_kwh; evCmpKwh += cSm.imp_kwh;
     } else if (sm.meter_type === 'battery') {
-      batKwh += sm.imp_kwh; batCmpKwh += cSm.imp_kwh;
+      batKwh += sm.ci_grid_kwh; batCmpKwh += cSm.ci_grid_kwh;   // as its card: from the grid
     } else if (sm.meter_type === 'heat_pump') {
       hpKwh += sm.imp_kwh; hpCmpKwh += cSm.imp_kwh;
     } else if (sm.meter_type === 'water_heater') {
@@ -1700,9 +1731,9 @@ function renderComparison(d, c, ag) {
     if (!list.length) return null;
     var k = 0, g = 0, iw = 0, ik = 0;
     list.forEach(function(s) {
-      k += s.imp_kwh || 0; g += s.carbon_g || 0;
-      if (s.avg_charge_intensity != null && s.imp_kwh) {
-        iw += s.avg_charge_intensity * s.imp_kwh; ik += s.imp_kwh;
+      k += s.ci_grid_kwh || 0; g += s.carbon_g || 0;
+      if (s.avg_charge_intensity != null && s.ci_grid_kwh) {
+        iw += s.avg_charge_intensity * s.ci_grid_kwh; ik += s.ci_grid_kwh;
       }
     });
     return { imp_kwh: k, carbon_g: g,
@@ -1759,7 +1790,9 @@ function renderComparison(d, c, ag) {
 
   // ── Carbon tab badges ─────────────────────────────────────────────────────
   addBadge('sum-net-headline',  d.carbon_g_net,          c.carbon_g_net,          true);
-  addBadge('sum-eff-int',       d.effective_intensity,   c.effective_intensity,   true);
+  addBadge('sum-imp-int',       d.import_intensity,      c.import_intensity,      true);
+  // a percentage only between two figures above zero: across it, it says nothing
+  if (d.net_intensity > 0 && c.net_intensity > 0) addBadge('sum-net-int', d.net_intensity, c.net_intensity, true);
   addBadge('sum-ci-imp-kwh',    d.ci_imp_kwh,            c.ci_imp_kwh,            null);  // volume
   addBadge('sum-ci-exp-kwh',    d.ci_exp_kwh,            c.ci_exp_kwh,            null);  // volume — Grid Export kWh
   addBadge('sum-imp',           d.carbon_g_imp,          c.carbon_g_imp,          true);

@@ -8415,7 +8415,6 @@ def _aggregate_insights(store, cfg, utc_start: str, utc_end: str) -> dict:
     main_ci_imp_kwh = main_ci_exp_kwh = 0.0
     cg_imp = cg_exp = cg_net = 0.0
     ci_kwh_weighted = ci_duration = 0.0
-    eff_carbon = eff_kwh = 0.0
     has_carbon = False
     total_blocks = 0
     ci_blocks = 0
@@ -8439,30 +8438,28 @@ def _aggregate_insights(store, cfg, utc_start: str, utc_end: str) -> dict:
                 _m_meta = (meters_cfg.get(mid, {}).get("meta") or {})
                 sub_totals[mid] = {
                     "imp_kwh": 0.0, "carbon_g": 0.0, "ci_blocks": 0,
-                    "ci_imp_kwh": 0.0, "total_blocks": 0,
+                    "ci_imp_kwh": 0.0, "ci_grid_kwh": 0.0, "total_blocks": 0,
                     "meter_type": _meter_type(mid, meters_cfg.get(mid, {})),
                     # inverter_possible removed — deprecated in 2.9.0
-                    "ci_kwh_weighted": 0.0, "ci_kwh_duration": 0.0,
                 }
             sub_totals[mid]["imp_kwh"]      += b_imp
             sub_totals[mid]["total_blocks"] += 1
-            # the half-hour's grid share, and its grid carbon (the stored carbon scaled to it):
-            # what the house subtracts, per half-hour (27 Oct 2026); the card keeps the gross
+            # the half-hour's grid share, and its grid carbon (the stored carbon scaled to it): what
+            # the house subtracts, per half-hour (27 Oct 2026), and the device's card shows (2 Jan
+            # 2027; it was the gross, so solar counted as the grid's — Usage Stats had the share)
             b_grid = float(row["imp_kwh_grid"]) if row["imp_kwh_grid"] is not None else b_imp
             _pb_devs = _per_block.setdefault(row["block_start"], [0.0, 0.0, 0.0, {}])[3]
             _pb_dev = _pb_devs.setdefault(mid, [0.0, 0.0, 0.0])
             _pb_dev[0] += b_grid
             if cg is not None:
                 cg_f = float(cg)
-                sub_totals[mid]["carbon_g"]   += cg_f
                 sub_totals[mid]["ci_blocks"]  += 1
                 sub_totals[mid]["ci_imp_kwh"] += b_imp
                 _pb_dev[1] += b_grid
-                _pb_dev[2] += cg_f * (b_grid / b_imp) if b_imp > 1e-9 else 0.0
-                if b_imp > 0.001:
-                    b_intensity = abs(cg_f / b_imp)
-                    sub_totals[mid]["ci_kwh_weighted"] += b_intensity * b_imp
-                    sub_totals[mid]["ci_kwh_duration"] += b_imp
+                _grid_g = cg_f * (b_grid / b_imp) if b_imp > 1e-9 else 0.0
+                _pb_dev[2] += _grid_g
+                sub_totals[mid]["carbon_g"]    += _grid_g
+                sub_totals[mid]["ci_grid_kwh"] += b_grid
             continue
 
         # Main meter
@@ -8492,8 +8489,6 @@ def _aggregate_insights(store, cfg, utc_start: str, utc_end: str) -> dict:
             cg_exp += _e_grid
             ci_kwh_weighted += b_intensity * block_minutes
             ci_duration     += block_minutes
-            eff_carbon += abs(cg_f)
-            eff_kwh    += abs(b_net)
         elif b_imp > 0:
             cg_imp += abs(cg_f)
             _pb[2] += abs(cg_f)
@@ -8506,17 +8501,20 @@ def _aggregate_insights(store, cfg, utc_start: str, utc_end: str) -> dict:
             cg_exp += _d
             cg_net -= _d
 
-    effective_intensity  = round(eff_carbon / eff_kwh, 1) if eff_kwh > 0 else None
+    # Two figures per kWh bought (2 Jan 2027, the user): the import's own grams, and those left once
+    # the export's offset is taken off (the net rate's twin in grams, below zero where the export
+    # displaced more). Until then one figure averaged import and export together, unsigned.
+    import_intensity     = round(cg_imp / main_ci_imp_kwh, 1) if main_ci_imp_kwh > 0 else None
+    net_intensity        = round(cg_net / main_ci_imp_kwh, 1) if main_ci_imp_kwh > 0 else None
     grid_avg_intensity   = round(ci_kwh_weighted / ci_duration, 1) if ci_duration > 0 else None
     avg_export_intensity = round(cg_exp / main_ci_exp_kwh, 1) if main_ci_exp_kwh > 0 else None
 
     for mid, st in sub_totals.items():
-        if st["ci_kwh_duration"] > 0:
-            st["avg_charge_intensity"] = round(st["ci_kwh_weighted"] / st["ci_kwh_duration"], 1)
-        else:
-            st["avg_charge_intensity"] = None
-        del st["ci_kwh_weighted"]
-        del st["ci_kwh_duration"]
+        # when its grid energy was drawn; and its grams over all it used, solar and battery too
+        st["avg_charge_intensity"] = (round(st["carbon_g"] / st["ci_grid_kwh"], 1)
+                                      if st["ci_grid_kwh"] > 0.001 else None)
+        st["used_intensity"] = (round(st["carbon_g"] / st["ci_imp_kwh"], 1)
+                                if st["ci_imp_kwh"] > 0.001 else None)
 
     # ── EV carbon (synthetic dispatch, single-source) ─────────────────────────
     # 4.4.0 Δ5-wire: the EV carbon axis comes from the SYNTHETIC dispatch device, not the
@@ -8683,7 +8681,8 @@ def _aggregate_insights(store, cfg, utc_start: str, utc_end: str) -> dict:
         "carbon_g_imp":         round(cg_imp, 1) if has_carbon else None,
         "carbon_g_exp":         round(cg_exp, 1) if has_carbon else None,
         "carbon_g_net":         round(cg_net, 1) if has_carbon else None,
-        "effective_intensity":  effective_intensity,
+        "import_intensity":     import_intensity,     # import carbon / kWh imported
+        "net_intensity":        net_intensity,        # (import - export offset) / kWh imported
         "avg_export_intensity": avg_export_intensity,
         "grid_avg_intensity":   grid_avg_intensity,
         "sub_meters":           sub_totals,
