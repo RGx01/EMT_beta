@@ -16,14 +16,17 @@
   <p>The carbon your electricity carried, from the grid's intensity in your region. It needs a postcode.</p>
   <ul>
     <li><strong>Carbon Summary</strong> — the grid carbon you imported and what your export offset,
-      and whether your use leaned to the grid's cleaner or dirtier half-hours.</li>
+      and whether you imported more in the grid's cleaner or dirtier half-hours.
+      <strong>Import intensity</strong> is the carbon in each kWh you bought. <strong>Intensity after export</strong>
+      takes your export's offset off it, as the net rate does for cost; below zero, your export offset more
+      than you imported.</li>
     <li><strong>Solar Export Offset</strong> — the carbon your export displaced from the grid.</li>
     <li><strong>Direct Import</strong> — the house's own share, without the devices.</li>
     <li><strong>Battery Charging Behaviour</strong> — whether the battery's grid charging was timed to the
       grid's cleaner periods.</li>
-    <li><strong>Heat Pump Carbon</strong> — its carbon, and the grid intensity above which a gas boiler
-      would have been cleaner.</li>
-    <li><strong>EV Charging Carbon</strong> — the carbon of the car's charging.</li>
+    <li><strong>Heat Pump Carbon</strong> — its carbon, its carbon for each kWh it used, and the grid intensity above
+      which a gas boiler would have been cleaner.</li>
+    <li><strong>EV Charging Carbon</strong> — the carbon of the car's charging, and for each kWh it took.</li>
     <li><strong>Compared to…</strong> — with a comparison chosen, what changed, and a percentage beside each figure.
       A month or year still running is set against the same days of the earlier one, up to the same time; where that
       isn't the whole of both, the card says which days.</li>
@@ -35,6 +38,8 @@
       fetches past half-hours' mix a few weeks at a time, so older periods fill in over some hours after the
       update; until then a line says how much of the period's import the bar covers.</li>
   </ul>
+  <p>A device's carbon is that of its energy from the grid, as on Usage Stats. What it drew from your solar or
+    battery adds none; a battery charged from the grid carries that carbon itself.</p>
   <p>A card shows only when you have the device it is about.</p>
 </div>
 

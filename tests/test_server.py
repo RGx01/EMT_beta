@@ -3729,7 +3729,7 @@ class TestInsightsPayloads(unittest.TestCase):
     def test_the_carbon_facet_has_what_the_carbon_tab_reads(self):
         d = self._get("kind=month&year=2026&month=4&include=carbon")
         for field in ("has_carbon", "imp_kwh", "exp_kwh", "carbon_g_net", "sub_meters",
-                      "assumptions", "generation_mix", "effective_intensity"):
+                      "assumptions", "generation_mix", "import_intensity", "net_intensity"):
             self.assertIn(field, d["carbon"])
         for k in ("ev_efficiency", "ev_charge_efficiency", "battery_round_trip_efficiency",
                   "hp_cop", "distance_unit", "gas_co2_g_per_kwh", "gas_boiler_efficiency"):
