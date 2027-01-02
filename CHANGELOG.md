@@ -5,6 +5,12 @@ All notable changes to EMT are recorded here.
 Versions are CalVer — `YYYY.M.PATCH` — matching Home Assistant's own convention. `v5` is the
 internal name for everything before the first public release and never appears in a version string.
 
+## [2027.1.3-b3] — 2027-01-02
+
+- **The log no longer warns at every half-hour that it waits for the meter's sensor.** Since 2027.1.3-b2 each ordinary
+  half-hour logged it while waiting a few seconds for its next reading. It is now logged only when the sensor has been
+  silent for two minutes after a half-hour ends, and once for each half-hour it stays away. What is stored is unchanged.
+
 ## [2027.1.3-b2] — 2027-01-02
 
 - **No energy is lost when a sensor drops out.** When Home Assistant lost your meter's sensor for more than half an hour,
