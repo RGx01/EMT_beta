@@ -11,7 +11,8 @@ update left the battery's sensor counting), −814 g against 0 kWh. Now:
   import carbon;
 - Insights: the house's kWh and carbon are each half-hour's main less its devices' grid shares,
   floored at zero (direct_import's rule, as the bill's Direct import) — they were the period's main
-  less the devices' own reads, clamped. Each device's card keeps its gross carbon.
+  less the devices' own reads, clamped. Each device's card has its grid share too, since 2 Jan 2027
+  (tests/test_insights_carbon_intensity.py).
 
 Stored carbon is unchanged (gross, as decided in the engine step 5 design §1.3).
 
@@ -90,10 +91,13 @@ class Insights(unittest.TestCase):
                if abs(ins["house_imp_kwh"] - direct[0]) > 0.005]
         self.assertEqual(off, [])
 
-    def test_GUARD_a_devices_card_keeps_its_gross_figures(self):
-        leaked = [(key, mid) for key, (_bill, ins) in self.answers.items()
-                  for mid, st in (ins.get("sub_meters") or {}).items() if "grid_kwh" in st]
-        self.assertEqual(leaked, [])
+    def test_a_devices_carbon_is_no_more_than_the_houses_import(self):
+        """Its card had its gross carbon until 2 Jan 2027, solar and all."""
+        over = [(key, mid) for key, (_bill, ins) in self.answers.items()
+                for mid, st in (ins.get("sub_meters") or {}).items()
+                if st["ci_grid_kwh"] > st["ci_imp_kwh"] + 1e-6
+                or st["carbon_g"] > (ins["carbon_g_imp"] or 0.0) + 0.1]
+        self.assertEqual(over, [])
 
 
 if __name__ == "__main__":

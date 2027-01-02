@@ -13,6 +13,15 @@ internal name for everything before the first public release and never appears i
   the meter's sensor, up to 12 hours, and shares what the meter moved over the half-hours it missed. They appear once the
   sensor is back. Half-hours already stored are not changed. With a supplier account, settled figures correct your
   import as before.
+- **Import intensity, and after export, on Insights' Carbon tab.** "Your intensity" averaged your import and your export
+  together. It is now two figures: the carbon in each kWh you bought, and the same with your export's offset
+  taken off, which can go below zero. The line on whether you used cleaner or dirtier hours now looks at import alone.
+- **A device's solar no longer counts as grid carbon on Insights.** The heat pump, EV and battery cards counted all a
+  device used at the grid's intensity. They now count only its energy from the grid, as Usage Stats does, so their
+  carbon may be lower than before. The heat pump and EV cards also show their energy from the grid and their carbon
+  for each kWh used. This applies to past periods too.
+- **The EV card's "Behind-meter avoided" is the period's own.** Moving to a period without one could leave the last
+  period's figure on the card.
 
 ## [2027.1.2] — 2027-01-01
 
